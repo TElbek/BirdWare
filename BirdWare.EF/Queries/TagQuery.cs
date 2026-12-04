@@ -101,15 +101,13 @@ namespace BirdWare.EF.Queries
 
         private void PopulateKommuner(List<Tag> tagList) => GetKommuner().ForEach(t => tagList.Add(new Tag { TagType = TagTypes.Kommune, Id = t.Id, Name = $"{t.Navn} Kommune" ?? string.Empty }));
 
-        private void PopulateDistance(List<Tag> tagList)
+        private static void PopulateDistance(List<Tag> tagList)
         {
-            tagList.Add(new Tag { Id = 1, Name = "Indenfor 1 km", TagType = TagTypes.Distance, SomeValue = 1 });
-            tagList.Add(new Tag { Id = 1, Name = "Indenfor 2 km", TagType = TagTypes.Distance, SomeValue = 2 });
-            tagList.Add(new Tag { Id = 1, Name = "Indenfor 5 km", TagType = TagTypes.Distance, SomeValue = 5 });
-            tagList.Add(new Tag { Id = 1, Name = "Indenfor 10 km", TagType = TagTypes.Distance, SomeValue = 10 });
-            tagList.Add(new Tag { Id = 1, Name = "Indenfor 20 km", TagType = TagTypes.Distance, SomeValue = 20 });
-            tagList.Add(new Tag { Id = 1, Name = "Indenfor 25 km", TagType = TagTypes.Distance, SomeValue = 25 });
-            tagList.Add(new Tag { Id = 1, Name = "Indenfor 50 km", TagType = TagTypes.Distance, SomeValue = 50 });
+            var distanceList = new List<int> { 1, 2, 5, 10, 20, 25, 50 };
+            foreach (var (distance, index) in distanceList.Select((item, index) => (item, index)))
+            {
+                tagList.Add(new Tag { Id = index + 1, Name = $"Indenfor {distance} km", TagType = TagTypes.Distance, SomeValue = distance });
+            }
         }
 
         private void PopulateMaaneder(List<Tag> tagList)
