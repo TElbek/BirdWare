@@ -5,9 +5,9 @@ namespace BirdWare.EF.Queries
 {
     public class ObservationsByLatLongQuery(IObservationsByTagsQuery observationsByTagsQuery) : IObservationsByLatLongQuery
     {
-        public IEnumerable<ByLatitudeLongitude> GetObservationsByLatLong(List<Tag> tagList)
+        public async Task<IEnumerable<ByLatitudeLongitude>> GetObservationsByLatLong(List<Tag> tagList)
         { 
-            var observationList = observationsByTagsQuery.GetByTags(tagList);
+            var observationList = await observationsByTagsQuery.GetByTags(tagList);
             return from o in observationList
                    group o by new { o.LokalitetId, o.LokalitetNavn, o.Latitude, o.Longitude } into g
                    select new ByLatitudeLongitude

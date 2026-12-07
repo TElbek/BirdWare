@@ -11,7 +11,7 @@ namespace BirdWare.Tools
     {
         [McpServerTool]
         [Description("Hent observationer baseret på art.")]
-        public static List<VObs> GetObservationerAfArt(
+        public static async Task<IEnumerable<VObs>> GetObservationerAfArt(
                 ITagHandler tagHandler,
                 IObservationsByTagsQuery observationsByTagsQuery,
                 [Description("Artnavn, e.g. Solsort")] string artNavn)
@@ -20,7 +20,7 @@ namespace BirdWare.Tools
             var aarstaltag = tagHandler.GetTag("Seneste 5 år");
 
             return artTag.TagType == TagTypes.Art && aarstaltag.TagType == TagTypes.SenesteNÅr ?
-                   [.. observationsByTagsQuery.GetByTags([artTag, aarstaltag])] : [];
+                   [.. await observationsByTagsQuery.GetByTags([artTag, aarstaltag])] : [];
         }
     }
 }

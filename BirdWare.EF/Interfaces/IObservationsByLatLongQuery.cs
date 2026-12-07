@@ -4,6 +4,6 @@ namespace BirdWare.EF.Interfaces
 {
     public interface IObservationsByLatLongQuery
     {
-        IEnumerable<ByLatitudeLongitude> GetObservationsByLatLong(List<Tag> tagList);
+        Task<IEnumerable<ByLatitudeLongitude>> GetObservationsByLatLong(List<Tag> tagList);
     }
 }

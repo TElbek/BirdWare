@@ -4,6 +4,6 @@ namespace BirdWare.EF.Interfaces
 {
     public interface IArtByTagsQuery
     {
-        IEnumerable<VArt> GetByTags(IEnumerable<Tag> TagList);
+        Task<IEnumerable<VArt>> GetByTags(IEnumerable<Tag> TagList);
     }
 }

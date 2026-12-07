@@ -9,7 +9,7 @@ namespace BirdWare.Controllers
     public class ArtSoegController(IArtByTagsQuery speciesByTagsQuery) : ControllerBase
     {
         [Route("api/arter/get/tags")]
-        public IEnumerable<VArt> GetSpeciesByTags([FromQuery] string tagListAsJson)
+        public async Task<IEnumerable<VArt>> GetSpeciesByTags([FromQuery] string tagListAsJson)
         {
             var tagListAsJSONValidator = new TagListAsJSONValidator();
             var tagListValidator = new TagListValidator();
@@ -25,7 +25,7 @@ namespace BirdWare.Controllers
                 return [];
             }
 
-            return speciesByTagsQuery.GetByTags(tagList ?? []);
+            return await speciesByTagsQuery.GetByTags(tagList ?? []);
         }
     }
 }

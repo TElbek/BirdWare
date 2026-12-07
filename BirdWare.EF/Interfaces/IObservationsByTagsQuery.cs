@@ -4,6 +4,6 @@ namespace BirdWare.EF.Interfaces
 {
     public interface IObservationsByTagsQuery
     {
-        IEnumerable<VObs> GetByTags(IEnumerable<Tag> TagList);
+        Task<IEnumerable<VObs>> GetByTags(IEnumerable<Tag> TagList);
     }
 }

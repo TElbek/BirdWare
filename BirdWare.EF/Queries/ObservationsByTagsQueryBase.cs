@@ -9,12 +9,12 @@ namespace BirdWare.EF.Queries
                     BirdWareContext birdWareContext, IServiceProvider serviceProvider) :
                     BaseByTagsQuery(birdWareContext, serviceProvider) where T : class
     {
-        protected abstract IEnumerable<T> GenerateResultSet(IQueryable<Observation> observations);
+        protected abstract Task<IEnumerable<T>> GenerateResultSet(IQueryable<Observation> observations);
         
-        public IEnumerable<T> GetByTags(IEnumerable<Tag> tagList)
+        public async Task<IEnumerable<T>> GetByTags(IEnumerable<Tag> tagList)
         {
             var observations = GetData(tagList);
-            return GenerateResultSet(observations);
+            return await GenerateResultSet(observations);
         }
 
         private IQueryable<Observation> GetData(IEnumerable<Tag> tagList)

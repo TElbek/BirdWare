@@ -9,10 +9,10 @@ namespace BirdWare.Controllers
     public class ObservationLatitudeLongitudeController(IObservationsByLatLongQuery observationsByLatLongQuery) : ControllerBase
     {
         [Route("api/observationer/get/latitude/longitude")]
-        public IEnumerable<ByLatitudeLongitude> GetObservationsByTags([FromQuery] string tagListAsJson)
+        public async Task<IEnumerable<ByLatitudeLongitude>> GetObservationsByTags([FromQuery] string tagListAsJson)
         {
             var tagList = JsonOperations<Tag>.GetListFromJSON(tagListAsJson);
-            return observationsByLatLongQuery.GetObservationsByLatLong(tagList ?? []);
+            return await observationsByLatLongQuery.GetObservationsByLatLong(tagList ?? []);
         }
     }
 }

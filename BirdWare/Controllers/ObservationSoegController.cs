@@ -10,7 +10,7 @@ namespace BirdWare.Controllers
     public class ObservationSoegController(IObservationsByTagsQuery observationsByTagsQuery) : ControllerBase
     {
         [Route("api/observationer/get/tags")]
-        public IEnumerable<VObs> GetObservationsByTags([FromQuery] string tagListAsJson)
+        public async Task<IEnumerable<VObs>> GetObservationsByTags([FromQuery] string tagListAsJson)
         {
             var tagListAsJSONValidator = new TagListAsJSONValidator();
             var tagListValidator = new TagListValidator();
@@ -26,7 +26,7 @@ namespace BirdWare.Controllers
                 return [];
             }
 
-            return observationsByTagsQuery.GetByTags(tagList ?? []);
+            return await observationsByTagsQuery.GetByTags(tagList ?? []);
         }
     }
 }
