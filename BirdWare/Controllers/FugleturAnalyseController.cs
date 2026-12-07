@@ -10,9 +10,11 @@ namespace BirdWare.Controllers
     public class FugleturAnalyseController(IFugleturAnalyseHandler fugleturAnalyseHandler) : ControllerBase
     {
         [HttpGet]
-        [Route("api/fugletur/{fugleturId}/analyse/{analyseType}")]
-        public async Task<IEnumerable<TripAnalysisResult>> AnalyserFugletur(long fugleturId, AnalyseTyper analyseType) => 
-               IsValid(fugleturId) ? await fugleturAnalyseHandler.Analyser(fugleturId, analyseType) : [];
+        [Route("api/fugletur/{fugleturId}/analyse")]
+        public async Task<IEnumerable<TripAnalysisResult>> AnalyserFugletur(long fugleturId)
+        {
+            return IsValid(fugleturId) ? await fugleturAnalyseHandler.Analyser(fugleturId) : [];
+        }
 
         [HttpGet]
         [Route("api/analyse/typer")]

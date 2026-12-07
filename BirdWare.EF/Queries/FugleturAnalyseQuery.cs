@@ -5,9 +5,9 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BirdWare.EF.Queries
 {
-    public class FugleturAnalyseQuery(BirdWareContext birdWareContext) : IFugleturAnalyseQuery
+    public class FugleturAnalyseQuery(IDbContextFactory<BirdWareContext> dbContextFactory) : IFugleturAnalyseQuery
     {
-        public IQueryable<long> HentArtListe(long fugleturId)
+        private static IQueryable<long> HentArtListe(long fugleturId, BirdWareContext birdWareContext)
         {
             return birdWareContext.Observation
                 .AsNoTracking()
@@ -17,9 +17,10 @@ namespace BirdWare.EF.Queries
 
         public VTur FindFugletur(long fugleturId)
         {
-            if (!birdWareContext.Fugletur.Any(q => q.Id == fugleturId)) return new VTur(); 
+            using var context = dbContextFactory.CreateDbContext();
+            if (!context.Fugletur.Any(q => q.Id == fugleturId)) return new VTur(); 
             
-            return birdWareContext.Fugletur.AsNoTracking()
+            return context.Fugletur.AsNoTracking()
                     .Where(f => f.Id == fugleturId)
                     .Select(f => new VTur
                     {
@@ -33,28 +34,26 @@ namespace BirdWare.EF.Queries
                     }).First();
         }
 
-        public async Task<IEnumerable<TripAnalysisResult>> FoersteObsIDatabasen(
-            VTur vTur,
-            IQueryable<long> arterForTuren)
+        public async Task<IEnumerable<TripAnalysisResult>> FoersteObsIDatabasen(VTur vTur)
         {
-            return await birdWareContext.Art.AsNoTracking()
+            using var context = await dbContextFactory.CreateDbContextAsync();
+            return await context.Art.AsNoTracking()
                 .Where(a =>
-                    arterForTuren.Contains(a.Id)
-                    && !birdWareContext.Observation.AsNoTracking().Any(o =>
+                    HentArtListe(vTur.Id, context).Contains(a.Id)
+                    && !context.Observation.AsNoTracking().Any(o =>
                         o.ArtId == a.Id
                         && o.FugleturId < vTur.Id))
                 .Select(a => TripAnalysisResultFactory(a, AnalyseTyper.FoersteObsIDatabasen))
                 .ToListAsync();
         }
 
-        public async Task<IEnumerable<TripAnalysisResult>> FoersteObsIDK(
-                    VTur vTur,
-                    IQueryable<long> arterForTuren)
+        public async Task<IEnumerable<TripAnalysisResult>> FoersteObsIDK(VTur vTur)
         {
-            return await birdWareContext.Art.AsNoTracking()
+            using var context = await dbContextFactory.CreateDbContextAsync();
+            return await context.Art.AsNoTracking()
                 .Where(a =>
-                    arterForTuren.Contains(a.Id)
-                    && !birdWareContext.Observation.AsNoTracking().Any(o =>
+                    HentArtListe(vTur.Id, context).Contains(a.Id)
+                    && !context.Observation.AsNoTracking().Any(o =>
                         o.ArtId == a.Id
                         && o.FugleturId < vTur.Id
                         && o.Fugletur.Lokalitet.RegionId > 0))
@@ -62,14 +61,13 @@ namespace BirdWare.EF.Queries
                 .ToListAsync();
         }
 
-        public async Task<IEnumerable<TripAnalysisResult>> FoersteObsIRegion(
-            VTur vTur,
-            IQueryable<long> arterForTuren)
+        public async Task<IEnumerable<TripAnalysisResult>> FoersteObsIRegion(VTur vTur)
         {
-            return await birdWareContext.Art.AsNoTracking()
+            using var context = await dbContextFactory.CreateDbContextAsync();
+            return await context.Art.AsNoTracking()
                 .Where(a =>
-                    arterForTuren.Contains(a.Id)
-                    && !birdWareContext.Observation.AsNoTracking().Any(o =>
+                    HentArtListe(vTur.Id, context).Contains(a.Id)
+                    && !context.Observation.AsNoTracking().Any(o =>
                         o.ArtId == a.Id
                         && o.FugleturId < vTur.Id
                         && o.Fugletur.Lokalitet.RegionId == vTur.RegionId))
@@ -77,14 +75,13 @@ namespace BirdWare.EF.Queries
                 .ToListAsync();
         }
 
-        public async Task<IEnumerable<TripAnalysisResult>> FoersteObsForKommune(
-            VTur vTur,
-            IQueryable<long> arterForTuren)
+        public async Task<IEnumerable<TripAnalysisResult>> FoersteObsForKommune(VTur vTur)
         {
-            return await birdWareContext.Art.AsNoTracking()
+            using var context = await dbContextFactory.CreateDbContextAsync();
+            return await context.Art.AsNoTracking()
                 .Where(a =>
-                    arterForTuren.Contains(a.Id)
-                    && !birdWareContext.Observation.AsNoTracking().Any(o =>
+                    HentArtListe(vTur.Id, context).Contains(a.Id)
+                    && !context.Observation.AsNoTracking().Any(o =>
                         o.ArtId == a.Id
                         && o.FugleturId < vTur.Id
                         && o.Fugletur.Lokalitet.RegionId == vTur.RegionId
@@ -93,14 +90,13 @@ namespace BirdWare.EF.Queries
                 .ToListAsync();
         }
 
-        public async Task<IEnumerable<TripAnalysisResult>> FoersteObsForLokalitet(
-            VTur vTur,
-            IQueryable<long> arterForTuren)
+        public async Task<IEnumerable<TripAnalysisResult>> FoersteObsForLokalitet(VTur vTur)
         {
-            return await birdWareContext.Art.AsNoTracking()
+            using var context = await dbContextFactory.CreateDbContextAsync();
+            return await context.Art.AsNoTracking()
                 .Where(a =>
-                    arterForTuren.Contains(a.Id)
-                    && !birdWareContext.Observation.AsNoTracking().Any(o =>
+                    HentArtListe(vTur.Id, context).Contains(a.Id)
+                    && !context.Observation.AsNoTracking().Any(o =>
                         o.ArtId == a.Id
                         && o.FugleturId < vTur.Id
                         && o.Fugletur.Lokalitet.RegionId == vTur.RegionId
@@ -109,14 +105,13 @@ namespace BirdWare.EF.Queries
                 .ToListAsync();
         }
 
-        public async Task<IEnumerable<TripAnalysisResult>> FoersteObsIAar(
-                    VTur vTur,
-                    IQueryable<long> arterForTuren)
+        public async Task<IEnumerable<TripAnalysisResult>> FoersteObsIAar(VTur vTur)
         {
-            return await birdWareContext.Art.AsNoTracking()
+            using var context = await dbContextFactory.CreateDbContextAsync();
+            return await context.Art.AsNoTracking()
                 .Where(a =>
-                    arterForTuren.Contains(a.Id)
-                    && !birdWareContext.Observation.AsNoTracking().Any(o =>
+                    HentArtListe(vTur.Id, context).Contains(a.Id)
+                    && !context.Observation.AsNoTracking().Any(o =>
                         o.ArtId == a.Id
                         && o.FugleturId < vTur.Id
                         && o.Fugletur.Dato.HasValue
@@ -126,14 +121,13 @@ namespace BirdWare.EF.Queries
                 .ToListAsync();
         }
 
-        public async Task<IEnumerable<TripAnalysisResult>> FoersteObsIMaaned(
-            VTur vTur,
-            IQueryable<long> arterForTuren)
+        public async Task<IEnumerable<TripAnalysisResult>> FoersteObsIMaaned(VTur vTur)
         {
-            return await birdWareContext.Art.AsNoTracking()
+            using var context = dbContextFactory.CreateDbContext();
+            return await context.Art.AsNoTracking()
                 .Where(a =>
-                    arterForTuren.Contains(a.Id)
-                    && !birdWareContext.Observation.AsNoTracking().Any(o =>
+                    HentArtListe(vTur.Id, context).Contains(a.Id)
+                    && !context.Observation.AsNoTracking().Any(o =>
                         o.ArtId == a.Id
                         && o.FugleturId < vTur.Id
                         && o.Fugletur.Dato.HasValue
