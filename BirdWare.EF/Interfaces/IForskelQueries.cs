@@ -4,7 +4,7 @@ namespace BirdWare.EF.Interfaces
 {
     public interface IForskelQueries
     {
-        IEnumerable<Forskel> GetForskelIAar();
-        IEnumerable<Forskel> GetForskelSidsteAar();
+        Task<IEnumerable<Forskel>> GetForskelIAar();
+        Task<IEnumerable<Forskel>> GetForskelSidsteAar();
     }
 }

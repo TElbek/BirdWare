@@ -1,11 +1,12 @@
 ﻿using BirdWare.Domain.Models;
 using BirdWare.EF.Interfaces;
+using Microsoft.EntityFrameworkCore;
 
 namespace BirdWare.EF.Queries
 {
     public class ForskelQueries(BirdWareContext birdWareContext, IArterAarQueries arterAarQueries) : ContextBase(birdWareContext), IForskelQueries
     {
-        public IEnumerable<Forskel> GetForskelIAar()
+        public Task<IEnumerable<Forskel>> GetForskelIAar()
         {
             var speciesThisYear = arterAarQueries.GetArterIAar();
             var speciesLastYear = arterAarQueries.GetArterSidsteAarSammePeriode();
@@ -13,7 +14,7 @@ namespace BirdWare.EF.Queries
             return Populate(speciesThisYear, speciesLastYear);
         }
 
-        public IEnumerable<Forskel> GetForskelSidsteAar()
+        public Task<IEnumerable<Forskel>> GetForskelSidsteAar()
         {
             var speciesThisYear = arterAarQueries.GetArterIAar();
             var speciesLastYear = arterAarQueries.GetArterSidsteAarSammePeriode();
@@ -21,9 +22,10 @@ namespace BirdWare.EF.Queries
             return Populate(speciesLastYear, speciesThisYear);
         }
 
-        private IEnumerable<Forskel> Populate(IQueryable<ArterAar> currentYear, IQueryable<ArterAar> compareYear)
+        private async Task<IEnumerable<Forskel>> Populate(IQueryable<ArterAar> currentYear, IQueryable<ArterAar> compareYear)
         {
-            return (from cy in currentYear
+            return await (
+                    from cy in currentYear
                     where compareYear.All(t => t.ArtId != cy.ArtId)
                     join fcy in birdWareContext.Fugletur on cy.FugleturId equals fcy.Id
                     join lcy in birdWareContext.Lokalitet on fcy.LokalitetId equals lcy.Id
@@ -40,7 +42,9 @@ namespace BirdWare.EF.Queries
                         Speciel = cy.Speciel,
                         LokalitetId = lcy.Id,
                         LokalitetNavn = lcy.Navn
-                    }).OrderByDescending(o => o.Dato);
+                    })
+                    .OrderByDescending(o => o.Dato)
+                    .ToListAsync();
         }
     }
 }

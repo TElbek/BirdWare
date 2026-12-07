@@ -9,9 +9,9 @@ namespace BirdWare.Controllers
     {
         [HttpGet]
         [Route("api/hvorkanjegfinde")]
-        public IEnumerable<HvorKanJegFindeResponse> HvorKanJegFinde()
+        public async Task<IEnumerable<HvorKanJegFindeResponse>> HvorKanJegFinde()
         {
-            return hvorKanJegFindeHandler.GetHvorKanJegFinde();
+            return await hvorKanJegFindeHandler.GetHvorKanJegFinde();
         }
     }
 }

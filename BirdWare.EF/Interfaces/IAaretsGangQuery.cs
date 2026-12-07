@@ -4,6 +4,6 @@ namespace BirdWare.EF.Interfaces
 {
     public interface IAaretsGangQuery
     {
-        IEnumerable<AaretsGang> GetAaretsGang();
+        Task<IEnumerable<AaretsGang>> GetAaretsGang();
     }
 }

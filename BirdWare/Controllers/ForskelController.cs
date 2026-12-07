@@ -9,16 +9,16 @@ namespace BirdWare.Controllers
     {
         [HttpGet]
         [Route("api/forskel/iaar")]
-        public IEnumerable<Forskel> ForskelIAar()
+        public async Task<IEnumerable<Forskel>> ForskelIAar()
         { 
-            return forskelQueries.GetForskelIAar();
+            return await forskelQueries.GetForskelIAar();
         }
 
         [HttpGet]
         [Route("api/forskel/sidsteaar")]
-        public IEnumerable<Forskel> ForskelSidsteAar()
+        public async Task<IEnumerable<Forskel>> ForskelSidsteAar()
         {
-            return forskelQueries.GetForskelSidsteAar();
+            return await forskelQueries.GetForskelSidsteAar();
         }
 
     }

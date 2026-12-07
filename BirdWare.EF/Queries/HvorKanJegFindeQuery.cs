@@ -8,13 +8,13 @@ namespace BirdWare.EF.Queries
 {
     public class HvorKanJegFindeQuery(BirdWareContext birdWareContext) : IHvorKanJegFindeQuery
     {
-        public List<ObsTidligereAar> GetObsTidligereAar()
+        public async Task<IEnumerable<ObsTidligereAar>> GetObsTidligereAar()
         {
             var startDag = DateCalculations.GetRelativDagIAaret(DateCalculations.TrediveDageTidligere);
             var slutdag = DateCalculations.GetRelativDagIAaret(DateCalculations.OmTrediveDage);
 
-            return
-                [.. from o in birdWareContext.Observation.AsNoTracking()
+            return await
+                (from o in birdWareContext.Observation.AsNoTracking()
                  join f in birdWareContext.Fugletur.AsNoTracking() on o.FugleturId equals f.Id
                  join l in birdWareContext.Lokalitet.AsNoTracking() on f.LokalitetId equals l.Id
                  where GetArterJegIkkeHarSetIAar().Contains(o.ArtId) &&
@@ -33,7 +33,7 @@ namespace BirdWare.EF.Queries
                      LokalitetId = l.Id,
                      LokalitetNavn = l.Navn ?? string.Empty,
                      Distance = l.Point!.Distance(GetVSOPPOI()) / GeographyPoint.metersPerKilometer
-                 }];
+                 }).ToListAsync();
         }
 
         private IQueryable<long> GetArterJegIkkeHarSetIAar()

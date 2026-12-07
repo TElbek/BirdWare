@@ -6,9 +6,9 @@ namespace BirdWare.EF.Queries
 {
     public class AaretsGangQuery(BirdWareContext birdWareContext, IArterAarQueries arterAarQueries) : ContextBase(birdWareContext), IAaretsGangQuery
     {
-        public IEnumerable<AaretsGang> GetAaretsGang()
+        public async Task<IEnumerable<AaretsGang>> GetAaretsGang()
         {
-            return from species in arterAarQueries.GetArterIAar()
+            return await (from species in arterAarQueries.GetArterIAar()
                    join fugletur in birdWareContext.Fugletur.AsNoTracking() on species.FugleturId equals fugletur.Id
                    join lokalitet in birdWareContext.Lokalitet.AsNoTracking() on fugletur.LokalitetId equals lokalitet.Id
                    join art in birdWareContext.Art.AsNoTracking() on species.ArtId equals art.Id
@@ -25,7 +25,7 @@ namespace BirdWare.EF.Queries
                        LokalitetNavn = lokalitet.Navn,
                        SU = art.SU,
                        Speciel = art.Speciel
-                   };
+                   }).ToListAsync();
         }
     }
 }

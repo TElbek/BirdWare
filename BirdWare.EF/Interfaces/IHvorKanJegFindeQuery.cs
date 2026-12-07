@@ -4,6 +4,6 @@ namespace BirdWare.EF.Interfaces
 {
     public interface IHvorKanJegFindeQuery
     {
-        List<ObsTidligereAar> GetObsTidligereAar();
+        Task<IEnumerable<ObsTidligereAar>> GetObsTidligereAar();
     }
 }

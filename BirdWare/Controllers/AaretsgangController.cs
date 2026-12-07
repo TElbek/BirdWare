@@ -9,9 +9,9 @@ namespace BirdWare.Controllers
     {
         [HttpGet]
         [Route("api/aaretsgang")]
-        public IEnumerable<AaretsGang> GetAaretsGang()
+        public async Task<IEnumerable<AaretsGang>> GetAaretsGang()
         { 
-            return aaretsGangQuery.GetAaretsGang();
+            return await aaretsGangQuery.GetAaretsGang();
         }
     }
 }

@@ -4,6 +4,6 @@ namespace BirdWare.Interfaces
 {
     public interface IHvorKanJegFindeHandler
     {
-        List<HvorKanJegFindeResponse> GetHvorKanJegFinde();
+        Task<IEnumerable<HvorKanJegFindeResponse>> GetHvorKanJegFinde();
     }
 }

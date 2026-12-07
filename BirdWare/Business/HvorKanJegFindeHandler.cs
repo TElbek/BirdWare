@@ -8,9 +8,9 @@ namespace BirdWare.Business
     {
         private const int MinimumAntalObs = 2;
 
-        public List<HvorKanJegFindeResponse> GetHvorKanJegFinde()
+        public async Task<IEnumerable<HvorKanJegFindeResponse>> GetHvorKanJegFinde()
         {
-            var obsTidligereAar = hvorKanJegFindeQuery.GetObsTidligereAar();
+            var obsTidligereAar = await hvorKanJegFindeQuery.GetObsTidligereAar();
 
             var hvorKanJegFindeList = new List<HvorKanJegFindeResponse>();
 
