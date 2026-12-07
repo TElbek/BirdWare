@@ -9,9 +9,9 @@ namespace BirdWare.Controllers
     {
         [HttpGet]
         [Route("api/fugletur/foreslaaArter")]
-        public IEnumerable<ArtForslag> ForeslaaArter()
+        public async Task<IEnumerable<ArtForslag>> ForeslaaArter()
         { 
-            return foreslaaArterPaaTurQuery.ForeslaaArterSenesteTur();
+            return await foreslaaArterPaaTurQuery.ForeslaaArterSenesteTur();
         }
     }
 }

@@ -39,9 +39,9 @@ namespace BirdWare.Controllers
         }
 
         [Route("api/tags/arter/ikke-set-paa-tur")]
-        public IEnumerable<Tag> GetTagsArterIkkeSetPaaTur([FromQuery] string query)
+        public async Task<IEnumerable<Tag>> GetTagsArterIkkeSetPaaTur([FromQuery] string query)
         {
-            return soegArtIkkeSetPaaTurHandler.Handle(query);
+            return await soegArtIkkeSetPaaTurHandler.Handle(query);
         }
 
         [Route("api/tag/art/{Id}")]

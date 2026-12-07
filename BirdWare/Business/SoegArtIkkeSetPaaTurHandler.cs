@@ -9,12 +9,12 @@ namespace BirdWare.Business
                                              IFugleturQuery fugleturQuery,
                                              IFugleturObservationQuery fugleturObservationQuery) : ISoegArtIkkeSetPaaTurHandler
     {
-        public IEnumerable<Tag> Handle([FromQuery] string query)
+        public async Task<IEnumerable<Tag>> Handle([FromQuery] string query)
         {
             var tagList = tagHandler.GetTagListArt(query);
 
             var latestFugleturId = fugleturQuery.GetSenesteFugletur();
-            var observedArtTagIds = fugleturObservationQuery.GetObservationer(latestFugleturId)
+            var observedArtTagIds = (await fugleturObservationQuery.GetObservationer(latestFugleturId))
                 .Select(t => t.ArtId);
 
             return tagList

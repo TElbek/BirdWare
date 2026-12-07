@@ -5,6 +5,6 @@ namespace BirdWare.Interfaces
 {
     public interface ISoegArtIkkeSetPaaTurHandler
     {
-        IEnumerable<Tag> Handle([FromQuery] string query);
+        Task<IEnumerable<Tag>> Handle([FromQuery] string query);
     }
 }

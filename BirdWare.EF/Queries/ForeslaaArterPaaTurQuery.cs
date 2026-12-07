@@ -7,7 +7,7 @@ namespace BirdWare.EF.Queries
 {
     public class ForeslaaArterPaaTurQuery(BirdWareContext birdWareContext) : IForeslaaArterPaaTurQuery
     {
-        public IEnumerable<ArtForslag> ForeslaaArterSenesteTur()
+        public async Task<IEnumerable<ArtForslag>> ForeslaaArterSenesteTur()
         {
             var fugleTurId = GetSenesteFugleTurId();
 
@@ -20,7 +20,7 @@ namespace BirdWare.EF.Queries
             var maanedSlut = GetMaanedSlut(maaned);
             var withMaaned = GetWithMaaned(maanedStart, maanedSlut);
 
-            var artList = (from o in birdWareContext.Observation.AsNoTracking()
+            var artList = await (from o in birdWareContext.Observation.AsNoTracking()
                            join a in birdWareContext.Art.AsNoTracking() on o.ArtId equals a.Id
                            join g in birdWareContext.Gruppe.AsNoTracking() on a.GruppeId equals g.Id
                            join fa in birdWareContext.Familie.AsNoTracking() on g.FamilieId equals fa.Id
@@ -37,10 +37,9 @@ namespace BirdWare.EF.Queries
                                ArtId = oGroup.Key.Id,
                                ArtNavn = oGroup.Key.Artnavn,
                                FamilieNavn = oGroup.Key.FamilieNavn
-                           })
-                          .Take(40);
+                           }).ToListAsync();
 
-            return artList;
+            return artList.Take(40);
         }
 
         private IQueryable<FugleturAarMaaned> GetWithMaaned(long maanedStart, long maanedSlut) => 

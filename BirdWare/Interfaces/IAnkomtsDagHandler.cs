@@ -4,6 +4,6 @@ namespace BirdWare.Business
 {
     public interface IAnkomtsDagHandler
     {
-        IEnumerable<AnkomstDag> Handle(long familieId);
+        Task<IEnumerable<AnkomstDag>> Handle(long familieId);
     }
 }

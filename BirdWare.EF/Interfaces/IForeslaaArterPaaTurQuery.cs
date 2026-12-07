@@ -4,6 +4,6 @@ namespace BirdWare.EF.Interfaces
 {
     public interface IForeslaaArterPaaTurQuery
     {
-        IEnumerable<ArtForslag> ForeslaaArterSenesteTur();
+        Task<IEnumerable<ArtForslag>> ForeslaaArterSenesteTur();
     }
 }

@@ -4,6 +4,6 @@ namespace BirdWare.EF.Interfaces
 {
     public interface IAnkomtsDagQuery
     {
-        ILookup<long, AnkomstDagBasis> GetAnkomstData(long familieId);
+        Task<ILookup<long, AnkomstDagBasis>> GetAnkomstData(long familieId);
     }
 }

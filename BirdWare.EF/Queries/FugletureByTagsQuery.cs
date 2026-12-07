@@ -9,7 +9,7 @@ namespace BirdWare.EF.Queries
                     BirdWareContext birdWareContext, IServiceProvider serviceProvider) : 
                     BaseByTagsQuery(birdWareContext, serviceProvider), IFugletureByTagsQuery
     {        
-        public IEnumerable<VTur> GetFugletureByTags(IEnumerable<Tag> tagList)
+        public Task<IEnumerable<VTur>> GetFugletureByTags(IEnumerable<Tag> tagList)
         {
             var fugleture = birdWareContext.Fugletur.AsNoTracking();
 
@@ -26,15 +26,15 @@ namespace BirdWare.EF.Queries
             return GenerateResultSet(fugleture);
         }
 
-        private static IEnumerable<VTur> GenerateResultSet(IQueryable<Fugletur> fugleture)
+        private static async Task<IEnumerable<VTur>> GenerateResultSet(IQueryable<Fugletur> fugleture)
         {
-            var listeAfFugleture = fugleture
+            var listeAfFugleture = await fugleture
                     .Include(i => i.Lokalitet)
                     .Include(i => i.Lokalitet.Region)
                     .Include(i => i.Observationer)
                     .OrderByDescending(r => r.Id)
                     .Take(30)
-                    .ToList();
+                    .ToListAsync();
 
             return listeAfFugleture.Select(VTur.MapFromFugletur);
         }

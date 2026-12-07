@@ -12,7 +12,7 @@ namespace BirdWare.Controllers
         IFugleturQuery fugleturQuery) : ControllerBase
     {
         [Route("api/fugleture/get/tags")]
-        public IEnumerable<VTur> GetFugletureByTags([FromQuery] string tagListAsJson)
+        public async Task<IEnumerable<VTur>> GetFugletureByTags([FromQuery] string tagListAsJson)
         {
             var validator = new TagListAsJSONValidator();
             if (!validator.Validate(tagListAsJson).IsValid)
@@ -27,7 +27,7 @@ namespace BirdWare.Controllers
                 return [];
             }
 
-            return fugletureByTagsQuery.GetFugletureByTags(tagList ?? []);
+            return await fugletureByTagsQuery.GetFugletureByTags(tagList ?? []);
         }     
 
         [Route("api/fugleture/aar/maaned")]

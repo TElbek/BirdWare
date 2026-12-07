@@ -14,19 +14,19 @@ namespace BirdWare.Controllers
     {
         [HttpGet]
         [Route("api/fugletur/{id}/observationer")]
-        public IEnumerable<VObs> GetFugleturObservationer(long id)
+        public async Task<IEnumerable<VObs>> GetFugleturObservationer(long id)
         {
             var validator = new GreaterThanZeroValidator();
             if (!validator.Validate(id).IsValid)
             {
                 return [];
             }
-            return fugleturObservationQuery.GetObservationer(id);
+            return await fugleturObservationQuery.GetObservationer(id);
         }
 
         [HttpGet]
         [Route("api/fugletur/seneste/observationer")]
-        public IEnumerable<VObs> GetSenesteFugleturObservationer()
+        public Task<IEnumerable<VObs>> GetSenesteFugleturObservationer()
         {
             var fugleturId = fugleturQuery.GetSenesteFugletur();
             return fugleturObservationQuery.GetObservationer(fugleturId);

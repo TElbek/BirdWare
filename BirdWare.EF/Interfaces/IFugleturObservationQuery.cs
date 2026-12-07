@@ -4,6 +4,6 @@ namespace BirdWare.EF.Interfaces
 {
     public interface IFugleturObservationQuery
     {
-        IEnumerable<VObs> GetObservationer(long FugleturId);
+        Task<IEnumerable<VObs>> GetObservationer(long FugleturId);
     }
 }

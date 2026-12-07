@@ -10,9 +10,9 @@ namespace BirdWare.Controllers
     {
         [HttpGet]
         [Route("api/ankomstdato/familie/{familieId}")]
-        public IEnumerable<AnkomstDag> AnkomstDagFamilie(long familieId)
+        public async Task<IEnumerable<AnkomstDag>> AnkomstDagFamilie(long familieId)
         {
-            return GetIsValid(familieId) ? ankomtsDagHandler.Handle(familieId) : [];
+            return GetIsValid(familieId) ? await ankomtsDagHandler.Handle(familieId) : [];
         }
 
         private static bool GetIsValid(long familieId) => 

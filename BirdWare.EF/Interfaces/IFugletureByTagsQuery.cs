@@ -4,6 +4,6 @@ namespace BirdWare.EF.Interfaces
 {
     public interface IFugletureByTagsQuery
     {
-        IEnumerable<VTur> GetFugletureByTags(IEnumerable<Tag> TagList);
+        Task<IEnumerable<VTur>> GetFugletureByTags(IEnumerable<Tag> TagList);
     }
 }

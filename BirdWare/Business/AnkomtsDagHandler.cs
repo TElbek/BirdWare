@@ -5,13 +5,12 @@ namespace BirdWare.Business
 {
     public class AnkomtsDagHandler(IAnkomtsDagQuery ankomtsDagQuery) : IAnkomtsDagHandler
     {
-        public IEnumerable<AnkomstDag> Handle(long familieId)
+        public async Task<IEnumerable<AnkomstDag>> Handle(long familieId)
         {
-            var ankomstArtLookup = ankomtsDagQuery.GetAnkomstData(familieId);
-
+            var ankomstArtLookup = await ankomtsDagQuery.GetAnkomstData(familieId);
             var ankomstDagList = new List<AnkomstDag>();
 
-            Parallel.ForEach(ankomstArtLookup, ankomstDageArt => 
+            foreach (var ankomstDageArt in ankomstArtLookup)
             {
                 var ankomstDagIaarForArt = GetAnkomstDagIAar(ankomstDageArt);
 
@@ -22,7 +21,7 @@ namespace BirdWare.Business
                     GnsAnkomstDato = GetGnsAnkomstDato(ankomstDageArt),
                     SetIaarDato = GetSetIaarDato(ankomstDagIaarForArt),
                 });
-            });
+            }
 
             return ankomstDagList;
         }
