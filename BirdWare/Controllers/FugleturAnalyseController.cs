@@ -11,8 +11,8 @@ namespace BirdWare.Controllers
     {
         [HttpGet]
         [Route("api/fugletur/{fugleturId}/analyse/{analyseType}")]
-        public IEnumerable<TripAnalysisResult> AnalyserFugletur(long fugleturId, AnalyseTyper analyseType) => 
-               IsValid(fugleturId) ? fugleturAnalyseHandler.Analyser(fugleturId, analyseType) : [];
+        public async Task<IEnumerable<TripAnalysisResult>> AnalyserFugletur(long fugleturId, AnalyseTyper analyseType) => 
+               IsValid(fugleturId) ? await fugleturAnalyseHandler.Analyser(fugleturId, analyseType) : [];
 
         [HttpGet]
         [Route("api/analyse/typer")]

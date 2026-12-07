@@ -12,19 +12,19 @@ namespace BirdWare.Test.Controllers
 
         public FugleturAnalyseControllerTest()
         {
-            fugleturAnalyseHandler.Setup(x => x.Analyser(It.IsAny<long>(), It.IsAny<AnalyseTyper>())).Returns([]);
+            fugleturAnalyseHandler.Setup(x => x.Analyser(It.IsAny<long>(), It.IsAny<AnalyseTyper>())).Returns(Task.FromResult<IEnumerable<TripAnalysisResult>>([]));
             fugleturAnalyseController = new FugleturAnalyseController(fugleturAnalyseHandler.Object);
         }
 
         [Fact]
-        public void AnalyserFugleturTest()
+        public async Task AnalyserFugleturTest()
         {
-            fugleturAnalyseController.AnalyserFugletur(1, AnalyseTyper.FoersteObsIDatabasen);
+            await fugleturAnalyseController.AnalyserFugletur(1, AnalyseTyper.FoersteObsIDatabasen);
             fugleturAnalyseHandler.Verify(x => x.Analyser(It.IsAny<long>(), It.IsAny<AnalyseTyper>()), Times.Once);
         }
 
         [Fact]
-        public void GetAnalyseTypeListeTest()
+        public async Task GetAnalyseTypeListeTest()
         {
             var result = fugleturAnalyseController.GetAnalyseTypeListe();
             Assert.NotNull(result);

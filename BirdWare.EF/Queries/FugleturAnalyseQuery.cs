@@ -33,52 +33,55 @@ namespace BirdWare.EF.Queries
                     }).First();
         }
 
-        public IQueryable<TripAnalysisResult> FoersteObsIDatabasen(
+        public async Task<IEnumerable<TripAnalysisResult>> FoersteObsIDatabasen(
             VTur vTur,
             IQueryable<long> arterForTuren)
         {
-            return birdWareContext.Art.AsNoTracking()
+            return await birdWareContext.Art.AsNoTracking()
                 .Where(a =>
                     arterForTuren.Contains(a.Id)
                     && !birdWareContext.Observation.AsNoTracking().Any(o =>
                         o.ArtId == a.Id
                         && o.FugleturId < vTur.Id))
-                .Select(a => TripAnalysisResultFactory(a, AnalyseTyper.FoersteObsIDatabasen));
+                .Select(a => TripAnalysisResultFactory(a, AnalyseTyper.FoersteObsIDatabasen))
+                .ToListAsync();
         }
 
-        public IQueryable<TripAnalysisResult> FoersteObsIDK(
+        public async Task<IEnumerable<TripAnalysisResult>> FoersteObsIDK(
                     VTur vTur,
                     IQueryable<long> arterForTuren)
         {
-            return birdWareContext.Art.AsNoTracking()
+            return await birdWareContext.Art.AsNoTracking()
                 .Where(a =>
                     arterForTuren.Contains(a.Id)
                     && !birdWareContext.Observation.AsNoTracking().Any(o =>
                         o.ArtId == a.Id
                         && o.FugleturId < vTur.Id
                         && o.Fugletur.Lokalitet.RegionId > 0))
-                .Select(a => TripAnalysisResultFactory(a, AnalyseTyper.FoersteObsIDK));
+                .Select(a => TripAnalysisResultFactory(a, AnalyseTyper.FoersteObsIDK))
+                .ToListAsync();
         }
 
-        public IQueryable<TripAnalysisResult> FoersteObsIRegion(
+        public async Task<IEnumerable<TripAnalysisResult>> FoersteObsIRegion(
             VTur vTur,
             IQueryable<long> arterForTuren)
         {
-            return birdWareContext.Art.AsNoTracking()
+            return await birdWareContext.Art.AsNoTracking()
                 .Where(a =>
                     arterForTuren.Contains(a.Id)
                     && !birdWareContext.Observation.AsNoTracking().Any(o =>
                         o.ArtId == a.Id
                         && o.FugleturId < vTur.Id
                         && o.Fugletur.Lokalitet.RegionId == vTur.RegionId))
-                .Select(a => TripAnalysisResultFactory(a, AnalyseTyper.FoersteObsIRegion));
+                .Select(a => TripAnalysisResultFactory(a, AnalyseTyper.FoersteObsIRegion))
+                .ToListAsync();
         }
 
-        public IQueryable<TripAnalysisResult> FoersteObsForKommune(
+        public async Task<IEnumerable<TripAnalysisResult>> FoersteObsForKommune(
             VTur vTur,
             IQueryable<long> arterForTuren)
         {
-            return birdWareContext.Art.AsNoTracking()
+            return await birdWareContext.Art.AsNoTracking()
                 .Where(a =>
                     arterForTuren.Contains(a.Id)
                     && !birdWareContext.Observation.AsNoTracking().Any(o =>
@@ -86,14 +89,15 @@ namespace BirdWare.EF.Queries
                         && o.FugleturId < vTur.Id
                         && o.Fugletur.Lokalitet.RegionId == vTur.RegionId
                         && o.Fugletur.Lokalitet.KommuneId == vTur.KommuneId))
-                .Select(a => TripAnalysisResultFactory(a, AnalyseTyper.FoersteObsForKommune));
+                .Select(a => TripAnalysisResultFactory(a, AnalyseTyper.FoersteObsForKommune))
+                .ToListAsync();
         }
 
-        public IQueryable<TripAnalysisResult> FoersteObsForLokalitet(
+        public async Task<IEnumerable<TripAnalysisResult>> FoersteObsForLokalitet(
             VTur vTur,
             IQueryable<long> arterForTuren)
         {
-            return birdWareContext.Art.AsNoTracking()
+            return await birdWareContext.Art.AsNoTracking()
                 .Where(a =>
                     arterForTuren.Contains(a.Id)
                     && !birdWareContext.Observation.AsNoTracking().Any(o =>
@@ -101,14 +105,15 @@ namespace BirdWare.EF.Queries
                         && o.FugleturId < vTur.Id
                         && o.Fugletur.Lokalitet.RegionId == vTur.RegionId
                         && o.Fugletur.LokalitetId == vTur.LokalitetId))
-                .Select(a => TripAnalysisResultFactory(a, AnalyseTyper.FoersteObsForLokalitet));
+                .Select(a => TripAnalysisResultFactory(a, AnalyseTyper.FoersteObsForLokalitet))
+                .ToListAsync();
         }
 
-        public IQueryable<TripAnalysisResult> FoersteObsIAar(
+        public async Task<IEnumerable<TripAnalysisResult>> FoersteObsIAar(
                     VTur vTur,
                     IQueryable<long> arterForTuren)
         {
-            return birdWareContext.Art.AsNoTracking()
+            return await birdWareContext.Art.AsNoTracking()
                 .Where(a =>
                     arterForTuren.Contains(a.Id)
                     && !birdWareContext.Observation.AsNoTracking().Any(o =>
@@ -117,14 +122,15 @@ namespace BirdWare.EF.Queries
                         && o.Fugletur.Dato.HasValue
                         && o.Fugletur.Dato.Value.Year == vTur.Aarstal
                         && o.Fugletur.Lokalitet.RegionId > 0))
-                .Select(a => TripAnalysisResultFactory(a, AnalyseTyper.FoersteObsIAar));
+                .Select(a => TripAnalysisResultFactory(a, AnalyseTyper.FoersteObsIAar))
+                .ToListAsync();
         }
 
-        public IQueryable<TripAnalysisResult> FoersteObsIMaaned(
+        public async Task<IEnumerable<TripAnalysisResult>> FoersteObsIMaaned(
             VTur vTur,
             IQueryable<long> arterForTuren)
         {
-            return birdWareContext.Art.AsNoTracking()
+            return await birdWareContext.Art.AsNoTracking()
                 .Where(a =>
                     arterForTuren.Contains(a.Id)
                     && !birdWareContext.Observation.AsNoTracking().Any(o =>
@@ -133,16 +139,20 @@ namespace BirdWare.EF.Queries
                         && o.Fugletur.Dato.HasValue
                         && o.Fugletur.Dato.Value.Month == vTur.Maaned
                         && o.Fugletur.Lokalitet.RegionId > 0))
-                .Select(a => TripAnalysisResultFactory(a, AnalyseTyper.FoersteObsIMaaned));
+                .Select(a => TripAnalysisResultFactory(a, AnalyseTyper.FoersteObsIMaaned))
+                .ToListAsync();
         }
 
-        private static TripAnalysisResult TripAnalysisResultFactory(Art art, AnalyseTyper analyseType) =>
-            new() { 
-                AnalyseType = analyseType, 
+        private static TripAnalysisResult TripAnalysisResultFactory(Art art, AnalyseTyper analyseType)
+        {
+            return new()
+            {
+                AnalyseType = analyseType,
                 ArtId = art.Id,
                 ArtNavn = art.Navn ?? string.Empty,
                 Speciel = art.Speciel,
                 SU = art.SU
             };
+        }
     }
 }
