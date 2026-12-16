@@ -16,5 +16,10 @@ namespace BirdWare.EF.Queries
                 throw new UnauthorizedAccessException();
             }
         }
+
+        public bool HasBrugerByIdAndName(long id, string userName)
+        {
+            return birdWareContext.Bruger.Any(q => q.Id == id && q.UserName == userName);
+        }
     }
 }

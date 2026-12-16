@@ -4,14 +4,13 @@ using BirdWare.Domain.Cache;
 using BirdWare.Domain.Interfaces;
 using BirdWare.EF;
 using BirdWare.Interfaces;
+using BirdWare.Security;
 using DotNetEnv;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Memory;
-using Microsoft.IdentityModel.Tokens;
 using System.Diagnostics.CodeAnalysis;
-using System.Text;
 
 namespace BirdWare
 {
@@ -82,6 +81,8 @@ namespace BirdWare
             builder.Services.AddTransient<IFugleturAnalyseHandler, FugleturAnalyseHandler>();
             builder.Services.AddTransient<IHvorKanJegFindeHandler, HvorKanJegFindeHandler>();
 
+            builder.Services.AddScoped<ITokenClaimsValidator, TokenClaimsValidator>();
+
             builder.Services.AddMemoryCache();
             builder.Services.RegisterEF();
             builder.Services.RegisterDomain();
@@ -97,28 +98,14 @@ namespace BirdWare
 
         private static void AddAuthentication(WebApplicationBuilder builder)
         {
-            builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(options =>
-            {
-                options.TokenValidationParameters = new TokenValidationParameters
-                {
-                    ValidateIssuer = true,
-                    ValidateAudience = true,
-                    ValidateLifetime = true,
-                    ValidateIssuerSigningKey = true,
-                    ValidIssuer = "birdware.dk",
-                    ValidAudience = "birdware.dk",
-                    IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(Environment.GetEnvironmentVariable("appSecret") ?? string.Empty))
-                };
+            builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(options =>           
+                JwtBearerOptionsConfigurator.GetJWTBearerOptions(options)
+            );
+        }
 
-                options.Events = new JwtBearerEvents
-                {
-                    OnMessageReceived = context =>
-                    {
-                        context.Token = context.Request.Cookies["accessToken"];
-                        return Task.CompletedTask;
-                    }
-                };
-            });
+        private static void NewMethod()
+        {
+
         }
 
         private static void AddCors(WebApplicationBuilder builder)
