@@ -15,14 +15,30 @@ namespace BirdWare.Controllers
         public IActionResult Login([FromBody] LoginModel loginModel)
         {
             var validator = new LoginValidator();
-            if(!validator.Validate(loginModel).IsValid) return BadRequest();
+            if (!validator.Validate(loginModel).IsValid) return BadRequest();
 
             var isAuthorized = loginHelper.DoLogin(loginModel);
-            if(!isAuthorized) return Unauthorized();
+            if (!isAuthorized) return Unauthorized();
 
             var bruger = brugerQuery.GetBrugerByName(loginModel.Username);
             var token = tokenHelper.GenerateJWTToken(bruger);
-            return Ok(new { AccessToken = token });
+
+            AddHttpOnlyCookie(token);
+
+            return Ok();
+        }
+
+        private void AddHttpOnlyCookie(string token)
+        {
+            Response.Cookies.Append("accessToken", token,
+                new CookieOptions
+                {
+                    HttpOnly = true,
+                    Secure = true,
+                    SameSite = SameSiteMode.Strict,
+                    Expires = DateTimeOffset.UtcNow.AddHours(8),
+                    Path = "/"
+                });
         }
     }
 }

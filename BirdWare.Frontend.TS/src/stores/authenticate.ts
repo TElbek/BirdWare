@@ -1,20 +1,17 @@
-import { ref, computed } from 'vue'
+import { ref } from 'vue'
 import { defineStore } from 'pinia'
 
 export const useAuthenticateStore = defineStore('authenticate', () => {
 
-    const jwtToken = ref(null as string | null);
-
-    function setJwtToken(token: string | null) {
-        jwtToken.value = token;
+    const isLoggedIn = ref(false);
+    
+    function setIsLoggedIn() {
+        isLoggedIn.value = true;
     }
 
-    const isLoggedIn = computed(() => {
-        return jwtToken.value != null;
-    });
+    function logout() {
+        isLoggedIn.value = false;
+    }
 
-    return { jwtToken, setJwtToken, isLoggedIn };
-},
-    {
-        persist: true,
-    });
+    return {isLoggedIn, setIsLoggedIn, logout };
+});

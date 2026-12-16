@@ -44,7 +44,7 @@ function login() {
     const auth = { username: state.username, password: state.password };
     api.post('auth/login', auth)
         .then(function (response) {
-            authenticate.setJwtToken(response.data.accessToken);
+            authenticate.setIsLoggedIn();
         })
         .finally(() => {
             router.replace({ path: (route.query.redirect as string) || 'home' });

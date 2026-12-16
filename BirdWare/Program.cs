@@ -109,6 +109,15 @@ namespace BirdWare
                     ValidAudience = "birdware.dk",
                     IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(Environment.GetEnvironmentVariable("appSecret") ?? string.Empty))
                 };
+
+                options.Events = new JwtBearerEvents
+                {
+                    OnMessageReceived = context =>
+                    {
+                        context.Token = context.Request.Cookies["accessToken"];
+                        return Task.CompletedTask;
+                    }
+                };
             });
         }
 
@@ -122,6 +131,7 @@ namespace BirdWare
                             builder.WithOrigins(["http://localhost:8080", "http://birdwareadm.home"])
                                     .AllowAnyHeader()
                                     .SetIsOriginAllowed((host) => true)
+                                    .AllowCredentials()
                                     .AllowAnyMethod();
                         });
             });
