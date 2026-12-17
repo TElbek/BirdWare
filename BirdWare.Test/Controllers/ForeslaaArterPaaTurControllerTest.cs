@@ -1,4 +1,5 @@
 ﻿using BirdWare.Controllers;
+using BirdWare.Domain.Models;
 using BirdWare.EF.Interfaces;
 using Moq;
 
@@ -11,7 +12,7 @@ namespace BirdWare.Test.Controllers
 
         public ForeslaaArterPaaTurControllerTest()
         {
-            foreslaaArterPaaTurQuery.Setup(x => x.ForeslaaArterSenesteTur()).Returns([]);
+            foreslaaArterPaaTurQuery.Setup(x => x.ForeslaaArterSenesteTur()).Returns(Task.FromResult<Tag[]>);
             foreslaaArterPaaTurController = new ForeslaaArterPaaTurController(foreslaaArterPaaTurQuery.Object);
         }
 

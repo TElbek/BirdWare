@@ -9,17 +9,12 @@ namespace BirdWare.Security
     {
         public static void GetJWTBearerOptions(JwtBearerOptions options)
         {
-            options.TokenValidationParameters = new TokenValidationParameters
-            {
-                ValidateIssuer = true,
-                ValidateAudience = true,
-                ValidateLifetime = true,
-                ValidateIssuerSigningKey = true,
-                ValidIssuer = "birdware.dk",
-                ValidAudience = "birdware.dk",
-                IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(Environment.GetEnvironmentVariable("appSecret") ?? string.Empty))
-            };
+            SetTokenValidationParameters(options);
+            SubscribeToJwtBearerEvents(options);
+        }
 
+        private static void SubscribeToJwtBearerEvents(JwtBearerOptions options)
+        {
             options.Events = new JwtBearerEvents
             {
                 OnMessageReceived = context =>
@@ -38,6 +33,20 @@ namespace BirdWare.Security
                         context.Fail("Required token claims are missing or invalid.");
                     }
                 }
+            };
+        }
+
+        private static void SetTokenValidationParameters(JwtBearerOptions options)
+        {
+            options.TokenValidationParameters = new TokenValidationParameters
+            {
+                ValidateIssuer = true,
+                ValidateAudience = true,
+                ValidateLifetime = true,
+                ValidateIssuerSigningKey = true,
+                ValidIssuer = "birdware.dk",
+                ValidAudience = "birdware.dk",
+                IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(Environment.GetEnvironmentVariable("appSecret") ?? string.Empty))
             };
         }
     }

@@ -17,7 +17,7 @@ namespace BirdWare.Test.Queries
         public async Task GetAaretsGangTest()
         { 
             var aaretsGangQuery = GetAaretsGangQuery();
-            var aaretsGang = aaretsGangQuery.GetAaretsGang();
+            var aaretsGang = await aaretsGangQuery.GetAaretsGang();
             Assert.Equal(3, aaretsGang.ToList().Count);
             Assert.Equal("Sortspætte", aaretsGang.ToList()[0].ArtNavn);
             Assert.Equal("Himalayasanger", aaretsGang.ToList()[1].ArtNavn);

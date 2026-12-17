@@ -1,4 +1,5 @@
 ﻿using BirdWare.Controllers;
+using BirdWare.Domain.Models;
 using BirdWare.EF.Interfaces;
 using Moq;
 
@@ -11,8 +12,8 @@ namespace BirdWare.Test.Controllers
 
         public ForskelControllerTest()
         {
-            forskelQueriesMock.Setup(x => x.GetForskelIAar()).Returns([]);
-            forskelQueriesMock.Setup(x => x.GetForskelSidsteAar()).Returns([]);
+            forskelQueriesMock.Setup(x => x.GetForskelIAar()).Returns(Task.FromResult<Tag[]>);
+            forskelQueriesMock.Setup(x => x.GetForskelSidsteAar()).Returns(Task.FromResult<Tag[]>);
             forskelController = new ForskelController(forskelQueriesMock.Object);
         }
 

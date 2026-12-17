@@ -15,7 +15,7 @@ namespace BirdWare.Test.Controllers
         public FugleturSoegControllerTest()
         {
             fugletureByTagsQueryMock = new Mock<IFugletureByTagsQuery>();
-            fugletureByTagsQueryMock.Setup(x => x.GetFugletureByTags(It.IsAny<List<Tag>>())).Returns([]);
+            fugletureByTagsQueryMock.Setup(x => x.GetFugletureByTags(It.IsAny<List<Tag>>())).Returns(Task.FromResult<Tag[]>);
             fugleturQueryMock = new Mock<IFugleturQuery>();
             fugleturQueryMock.Setup(x => x.GetFugleTureAarMaaned(It.IsAny<long>(), It.IsAny<long>())).Returns([]);
 

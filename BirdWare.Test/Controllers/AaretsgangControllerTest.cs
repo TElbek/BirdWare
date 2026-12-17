@@ -1,4 +1,5 @@
 ﻿using BirdWare.Controllers;
+using BirdWare.Domain.Models;
 using BirdWare.EF.Interfaces;
 using Moq;
 
@@ -11,7 +12,7 @@ namespace BirdWare.Test.Controllers
 
         public AaretsgangControllerTest()
         {
-            aaretsGangQueryMock.Setup(x => x.GetAaretsGang()).Returns([]);
+            aaretsGangQueryMock.Setup(x => x.GetAaretsGang()).Returns(Task.FromResult<Tag[]>);
             aaretsgangController = new AaretsgangController(aaretsGangQueryMock.Object);
         }
 

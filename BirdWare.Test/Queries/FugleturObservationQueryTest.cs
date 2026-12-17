@@ -13,11 +13,11 @@ namespace BirdWare.Test.Queries
         private readonly DbSetMock<Familie> familieMockSet = new();
 
         [Fact]
-        public void GetObservationerTest()
+        public async Task GetObservationerTest()
         {
             var fugleturObservationQuery = GetFugleturObservationQuery();
 
-            var observationer = fugleturObservationQuery.GetObservationer(1);
+            var observationer = await fugleturObservationQuery.GetObservationer(1);
             
             Assert.Equal(2, observationer.Count());
 
@@ -41,12 +41,12 @@ namespace BirdWare.Test.Queries
         }
 
         [Fact]
-        public void GetObservationerEmptyTest()
+        public async Task GetObservationerEmptyTest()
         {
             var idNotExists = 99;
 
             var fugleturObservationQuery = GetFugleturObservationQuery();
-            var observationer = fugleturObservationQuery.GetObservationer(idNotExists);
+            var observationer = await fugleturObservationQuery.GetObservationer(idNotExists);
             
             Assert.Empty(observationer);
         }

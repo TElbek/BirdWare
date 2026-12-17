@@ -48,8 +48,8 @@ namespace BirdWare.Test.Controllers
 
             soegArtIkkeSetPaaTurHandlerMock.Setup(x => x.Handle(It.IsAny<string>())).Returns((string query) =>
             {
-                if (query == "Musvåge") { return [new Tag { Id = 1, Name = "Musvåge", TagType = TagTypes.Art }]; }
-                return [];
+                if (query == "Musvåge") { return Task.FromResult<Tag[]>([new Tag { Id = 1, Name = "Musvåge", TagType = TagTypes.Art }]); }
+                return Task.FromResult<Tag[]>([]);
             });
 
             tagController = new TagController(
@@ -128,21 +128,21 @@ namespace BirdWare.Test.Controllers
         [Fact]
         public void GetTagsArterTest()
         {
-            tagController.GetTagsArterIkkeSetPaaTur("Musvåge");
+            using var _ = tagController.GetTagsArterIkkeSetPaaTur("Musvåge");
             soegArtIkkeSetPaaTurHandlerMock.Verify(x => x.Handle(It.IsAny<string>()), Times.Once);
         }
 
         [Fact]
-        public void GetTagsArterTagFoundTest()
+        public async Task GetTagsArterTagFoundTest()
         {
-            var list = tagController.GetTagsArterIkkeSetPaaTur("Musvåge");
+            var list = await tagController.GetTagsArterIkkeSetPaaTur("Musvåge");
             Assert.Single(list);
         }
 
         [Fact]
-        public void GetTagsArterTagNotFoundTest()
+        public async Task GetTagsArterTagNotFoundTest()
         {
-            var list = tagController.GetTagsArterIkkeSetPaaTur("Markpiber");
+            var list = await tagController.GetTagsArterIkkeSetPaaTur("Markpiber");
             Assert.Empty(list);
         }
 

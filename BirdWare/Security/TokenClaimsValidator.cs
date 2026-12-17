@@ -13,12 +13,11 @@ namespace BirdWare.Security
             if (!string.IsNullOrEmpty(subject))
             {
                 var elements = subject.Split('-');
-                if (elements.Length == 2 && long.TryParse(elements[1], out var _))
+                if (elements.Length == 2 && long.TryParse(elements[1], out var id))
                 {
                     var name = elements[0];
-                    var id = elements[1];
 
-                    var found = brugerQuery.HasBrugerByIdAndName(long.Parse(id), name);
+                    var found = brugerQuery.HasBrugerByIdAndName(id, name);
                     return Task.FromResult(found);
                 }
             }

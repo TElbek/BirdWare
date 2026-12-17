@@ -21,10 +21,10 @@ namespace BirdWare.Test.Queries
         }
 
         [Fact]
-        public void GetForskelIAarTest()
+        public async Task GetForskelIAarTest()
         {
             var forskelQueries = GetForskelQueries();
-            var forskelIAar = forskelQueries.GetForskelIAar();
+            var forskelIAar = await forskelQueries.GetForskelIAar();
             Assert.NotEmpty(forskelIAar);
         }
 
@@ -32,7 +32,7 @@ namespace BirdWare.Test.Queries
         public async Task GetForskelSidsteAarTest()
         {
             var forskelQueries = GetForskelQueries();
-            var forskelSidsteAar = forskelQueries.GetForskelSidsteAar();
+            var forskelSidsteAar = await forskelQueries.GetForskelSidsteAar();
             Assert.NotEmpty(forskelSidsteAar);
         }
 
