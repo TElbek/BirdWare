@@ -13,7 +13,7 @@ namespace BirdWare.Test.Controllers
 
         public ObservationSoegControllerTest()
         {
-            observationsByTagsQueryMock.Setup(o => o.GetByTags(It.IsAny<List<Tag>>())).Returns(Task.FromResult<Tag[]>);
+            observationsByTagsQueryMock.Setup(o => o.GetByTags(It.IsAny<List<Tag>>())).ReturnsAsync([]);
             observationSoegController = new ObservationSoegController(observationsByTagsQueryMock.Object);
         }
 

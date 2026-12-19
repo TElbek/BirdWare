@@ -12,14 +12,14 @@ namespace BirdWare.Test.Controllers
 
         public AaretsgangControllerTest()
         {
-            aaretsGangQueryMock.Setup(x => x.GetAaretsGang()).Returns(Task.FromResult<Tag[]>);
+            aaretsGangQueryMock.Setup(x => x.GetAaretsGang()).ReturnsAsync([]);
             aaretsgangController = new AaretsgangController(aaretsGangQueryMock.Object);
         }
 
         [Fact]
         public async Task GetAaretsGangTest()
         {
-            aaretsgangController.GetAaretsGang();
+            await aaretsgangController.GetAaretsGang();
             aaretsGangQueryMock.Verify(x => x.GetAaretsGang(), Times.Once);
         }
     }

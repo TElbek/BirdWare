@@ -30,7 +30,7 @@ namespace BirdWare.Controllers
 
         private void AddHttpOnlyCookie(string token)
         {
-            Response.Cookies.Append("accessToken", token,
+            Response?.Cookies.Append("accessToken", token,
                 new CookieOptions
                 {
                     HttpOnly = true,

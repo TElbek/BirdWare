@@ -14,7 +14,7 @@ namespace BirdWare.Test.Controllers
 
         public FugleturObservationControllerTest()
         {
-            fugleturObservationQueryMock.Setup(x => x.GetObservationer(It.IsAny<long>())).Returns(Task.FromResult<Tag[]>);
+            fugleturObservationQueryMock.Setup(x => x.GetObservationer(It.IsAny<long>())).ReturnsAsync([]);
             sletObsCommandMock.Setup(x => x.SletObservation(It.IsAny<long>()));
             fugleturQueryMock.Setup(x => x.GetSenesteFugletur()).Returns(1);
             fugleturObservationController = new FugleturObservationController(fugleturQueryMock.Object, fugleturObservationQueryMock.Object, sletObsCommandMock.Object);

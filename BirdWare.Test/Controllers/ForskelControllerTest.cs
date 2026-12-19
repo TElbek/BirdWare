@@ -12,8 +12,8 @@ namespace BirdWare.Test.Controllers
 
         public ForskelControllerTest()
         {
-            forskelQueriesMock.Setup(x => x.GetForskelIAar()).Returns(Task.FromResult<Tag[]>);
-            forskelQueriesMock.Setup(x => x.GetForskelSidsteAar()).Returns(Task.FromResult<Tag[]>);
+            forskelQueriesMock.Setup(x => x.GetForskelIAar()).ReturnsAsync([]);
+            forskelQueriesMock.Setup(x => x.GetForskelSidsteAar()).ReturnsAsync([]);
             forskelController = new ForskelController(forskelQueriesMock.Object);
         }
 

@@ -12,7 +12,7 @@ namespace BirdWare.Test.Controllers
 
         public ForeslaaArterPaaTurControllerTest()
         {
-            foreslaaArterPaaTurQuery.Setup(x => x.ForeslaaArterSenesteTur()).Returns(Task.FromResult<Tag[]>);
+            foreslaaArterPaaTurQuery.Setup(x => x.ForeslaaArterSenesteTur()).ReturnsAsync([]);
             foreslaaArterPaaTurController = new ForeslaaArterPaaTurController(foreslaaArterPaaTurQuery.Object);
         }
 
