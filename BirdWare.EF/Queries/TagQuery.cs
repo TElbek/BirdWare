@@ -14,7 +14,6 @@ namespace BirdWare.EF.Queries
             PopulateAarstal(tagList);
             PopulateMaaneder(tagList);
             PopulateLokaliteter(tagList);
-            PopulateKommuner(tagList);
             PopulateDistance(tagList);
             PopulateRegioner(tagList);
             PopulateFamilier(tagList);
@@ -33,7 +32,6 @@ namespace BirdWare.EF.Queries
             PopulateAarstal(tagList);
             PopulateMaaneder(tagList);
             PopulateLokaliteter(tagList);
-            PopulateKommuner(tagList);
             PopulateRegioner(tagList);
             PopulateDistance(tagList);
             PopulateSaeson(tagList);
@@ -51,7 +49,6 @@ namespace BirdWare.EF.Queries
             PopulateAarstal(tagList);
             PopulateMaaneder(tagList);
             PopulateLokaliteter(tagList);
-            PopulateKommuner(tagList);
             PopulateRegioner(tagList);
             PopulateDistance(tagList);
             PopulateSaeson(tagList);
@@ -98,8 +95,6 @@ namespace BirdWare.EF.Queries
         private void PopulateRegioner(List<Tag> tagList) => GetRegioner().ForEach(t => tagList.Add(new Tag { TagType = TagTypes.Region, Id = t.Id, Name = t.Navn ?? string.Empty }));
 
         private void PopulateLokaliteter(List<Tag> tagList) => GetLokaliteter().ForEach(t => tagList.Add(new Tag { TagType = TagTypes.Lokalitet, Id = t.Id, Name = t.Navn ?? string.Empty }));
-
-        private void PopulateKommuner(List<Tag> tagList) => GetKommuner().ForEach(t => tagList.Add(new Tag { TagType = TagTypes.Kommune, Id = t.Id, Name = $"{t.Navn} Kommune" ?? string.Empty }));
 
         private static void PopulateDistance(List<Tag> tagList)
         {

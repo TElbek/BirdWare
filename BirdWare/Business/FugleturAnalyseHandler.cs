@@ -22,10 +22,6 @@ namespace BirdWare.Business
                 taskList.Add(analyseQuery.FoersteObsIDK(vTur));
                 taskList.Add(analyseQuery.FoersteObsIAar(vTur));
                 taskList.Add(analyseQuery.FoersteObsIMaaned(vTur));
-                if (vTur.KommuneId > 0)
-                {
-                    taskList.Add(analyseQuery.FoersteObsForKommune(vTur));
-                }
             }
 
             await Task.WhenAll(taskList);
