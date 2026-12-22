@@ -3,6 +3,8 @@ using BirdWare.Domain;
 using BirdWare.Domain.Cache;
 using BirdWare.Domain.Interfaces;
 using BirdWare.EF;
+using BirdWare.EF.Geography;
+using BirdWare.EF.Interfaces;
 using BirdWare.Interfaces;
 using BirdWare.Security;
 using DotNetEnv;
@@ -82,6 +84,7 @@ namespace BirdWare
             builder.Services.AddTransient<IHvorKanJegFindeHandler, HvorKanJegFindeHandler>();
 
             builder.Services.AddScoped<ITokenClaimsValidator, TokenClaimsValidator>();
+            builder.Services.AddTransient<IPolygonFacade, PolygonFacade>();
 
             builder.Services.AddMemoryCache();
             builder.Services.RegisterEF();
