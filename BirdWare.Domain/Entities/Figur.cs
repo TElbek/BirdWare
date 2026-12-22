@@ -10,11 +10,11 @@ namespace BirdWare.Domain.Entities
         public long Id { get; set; }
         public string Navn { get; set; } = string.Empty;
 
-        public virtual ICollection<FigurKoordinat> PolygonKoordinater { get; set; }
+        public virtual ICollection<FigurKoordinat> FigurKoordinater { get; set; }
 
         public Figur()
         {
-            PolygonKoordinater = [];
+            FigurKoordinater = [];
         }
     }
 }

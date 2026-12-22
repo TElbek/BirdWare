@@ -13,6 +13,7 @@ using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Memory;
 using System.Diagnostics.CodeAnalysis;
+using System.Text.Json.Serialization;
 
 namespace BirdWare
 {
@@ -63,6 +64,9 @@ namespace BirdWare
         {
             builder.Services.AddAuthorization();
             builder.Services.AddControllers();
+                //.AddJsonOptions(options =>
+                //options.JsonSerializerOptions.NumberHandling =
+                //JsonNumberHandling.AllowNamedFloatingPointLiterals);
 
             builder.Services.AddDbContextFactory<BirdWareContext>
                 (options =>

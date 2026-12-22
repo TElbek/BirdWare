@@ -4,6 +4,6 @@ namespace BirdWare.EF.Interfaces
 {
     public interface IPolygonFacade
     {
-        Polygon GetPolygon(long polygonId);
+        Task<Polygon> GetPolygon(long polygonId);
     }
 }

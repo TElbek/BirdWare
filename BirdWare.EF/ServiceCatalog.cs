@@ -53,6 +53,8 @@ namespace BirdWare.EF
             services.AddTransient<ITagQuery, TagQuery>();
             services.AddTransient<IAaretsGangQuery, AaretsGangQuery>();
             services.AddTransient<IBrugerQuery, BrugerQuery>();
+
+            services.AddTransient<IFigurQuery, FigurQuery>();
         }
 
         private static void RegisterCommands(IServiceCollection services)

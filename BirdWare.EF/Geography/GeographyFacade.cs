@@ -21,29 +21,6 @@ namespace BirdWare.EF.Geography
             return GetGeometryFactory().CreatePolygon(coordinates);
         }       
 
-        public static Coordinate Move(Coordinate origin, double bearingDegrees, double distanceKm)
-        {
-            const double earthRadiusKm = 6371.0088;
-            static double ToRadians(double degrees) => degrees * Math.PI / 180;
-            static double ToDegrees(double radians) => radians * 180 / Math.PI;
-
-            double lat1 = ToRadians(origin.Y);
-            double lon1 = ToRadians(origin.X);
-            double bearing = ToRadians(bearingDegrees);
-            double angularDistance = distanceKm / earthRadiusKm;
-
-            double lat2 = Math.Asin(
-                Math.Sin(lat1) * Math.Cos(angularDistance) +
-                Math.Cos(lat1) * Math.Sin(angularDistance) * Math.Cos(bearing));
-
-            double lon2 = lon1 + Math.Atan2(
-                Math.Sin(bearing) * Math.Sin(angularDistance) * Math.Cos(lat1),
-                Math.Cos(angularDistance) - Math.Sin(lat1) * Math.Sin(lat2));
-
-            double longitude = (ToDegrees(lon2) + 540) % 360 - 180;
-            return new Coordinate(longitude, ToDegrees(lat2));
-        }
-
         private static GeometryFactory GetGeometryFactory()
         {
             return new GeometryFactory(new PrecisionModel(), Srid);

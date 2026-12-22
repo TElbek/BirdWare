@@ -56,8 +56,8 @@ namespace BirdWare.EF
                 .HasForeignKey(r => r.RegionId));
 
             modelBuilder.Entity<FigurKoordinat>(entity =>
-                entity.HasOne(r => r.Polygon)
-                .WithMany(t => t.PolygonKoordinater)
+                entity.HasOne(r => r.Figur)
+                .WithMany(t => t.FigurKoordinater)
                 .HasForeignKey(r => r.FigurId));
         }
 

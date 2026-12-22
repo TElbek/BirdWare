@@ -4,14 +4,14 @@ using NetTopologySuite.Geometries;
 
 namespace BirdWare.EF.Geography
 {
-    public class PolygonFacade(BirdWareContext birdWareContext) : IPolygonFacade
+    public class PolygonFacade(IFigurQuery figurQuery) : IPolygonFacade
     {
-        public Polygon GetPolygon(long polygonId)
+        public async Task<Polygon> GetPolygon(long figurId)
         {
             var coordinates = new List<Coordinate>();
 
-            var polygonKoordinater = birdWareContext.FigurKoordinat.Where(q => q.FigurId == polygonId);
-            foreach (var koordinat in polygonKoordinater)
+            var figurKoordinater = await figurQuery.GetFigurKoordinater(figurId);
+            foreach (var koordinat in figurKoordinater)
             {
                 coordinates.Add(CoordinateFacade.CoordinateFactory(koordinat.Latitude, koordinat.Longitude));
             }

@@ -8,7 +8,7 @@ namespace BirdWare.EF.TagFilters
     {
         public override IQueryable<Observation> Filter(List<Tag> tagList, IQueryable<Observation> queryable)
         {
-            var polygon = polygonFacade.GetPolygon(tagList[0].Id);
+            var polygon = polygonFacade.GetPolygon(tagList[0].Id).Result;
             return queryable.Where(o => o.Fugletur.Lokalitet.Point != null && 
                                           polygon.Contains(o.Fugletur.Lokalitet.Point));
         }

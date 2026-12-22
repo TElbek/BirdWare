@@ -1,6 +1,7 @@
 ﻿using BirdWare.Domain.Utilities;
 using NetTopologySuite.Geometries;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Text.Json.Serialization;
 
 namespace BirdWare.Domain.Entities
 {
@@ -11,14 +12,15 @@ namespace BirdWare.Domain.Entities
         public double Latitude { get; set; }
         public double Longitude { get; set; }
 
-        public virtual Figur Polygon { get; set; }
+        [JsonIgnore] public virtual Figur? Figur { get; set; }
 
+        [JsonIgnore]
         [NotMapped]
         public Coordinate Coordinate => CoordinateFacade.CoordinateFactory(Latitude, Longitude);
 
         public FigurKoordinat()
         {
-            Polygon = new Figur();
+            Figur = new Figur();
         }
 
     }
