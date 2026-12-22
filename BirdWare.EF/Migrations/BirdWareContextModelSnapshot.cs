@@ -210,6 +210,44 @@ namespace BirdWare.EF.Migrations
                     b.ToTable("Observation");
                 });
 
+            modelBuilder.Entity("BirdWare.Domain.Entities.Polygon", b =>
+                {
+                    b.Property<long>("Id")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("Navn")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Polygon");
+                });
+
+            modelBuilder.Entity("BirdWare.Domain.Entities.PolygonKoordinat", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<double>("Latitude")
+                        .HasColumnType("float");
+
+                    b.Property<double>("Longitude")
+                        .HasColumnType("float");
+
+                    b.Property<long>("PolygonId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PolygonId");
+
+                    b.ToTable("PolygonKoordinat");
+                });
+
             modelBuilder.Entity("BirdWare.Domain.Entities.Region", b =>
                 {
                     b.Property<long>("Id")
@@ -225,78 +263,6 @@ namespace BirdWare.EF.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Region");
-                });
-
-            modelBuilder.Entity("BirdWare.Domain.Models.SpTripAnalysisResult", b =>
-                {
-                    b.Property<int>("AnalyseType")
-                        .HasColumnType("int");
-
-                    b.Property<int>("ArtId")
-                        .HasColumnType("int");
-
-                    b.Property<string>("ArtNavn")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<bool>("SU")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("Speciel")
-                        .HasColumnType("bit");
-
-                    b.ToTable("SpTripAnalysisResult");
-                });
-
-            modelBuilder.Entity("BirdWare.Domain.Models.spHvorKanJegFindeResult", b =>
-                {
-                    b.Property<long>("ArtId")
-                        .HasColumnType("bigint");
-
-                    b.Property<string>("ArtNavn")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<double>("Distance")
-                        .HasColumnType("float");
-
-                    b.Property<string>("FamilieNavn")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("GruppeNavn")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<double?>("Latitude")
-                        .HasColumnType("float");
-
-                    b.Property<string>("LokalitetNavn")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<double?>("Longitude")
-                        .HasColumnType("float");
-
-                    b.ToTable("SpHvorKanJegFindeResult");
-                });
-
-            modelBuilder.Entity("BirdWare.Domain.Models.spLokaliteterByLatLongResult", b =>
-                {
-                    b.Property<int>("AntalTure")
-                        .HasColumnType("int");
-
-                    b.Property<double>("Distance")
-                        .HasColumnType("float");
-
-                    b.Property<long>("Id")
-                        .HasColumnType("bigint");
-
-                    b.Property<string>("Navn")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.ToTable("SpLokaliteterByLatLongResult");
                 });
 
             modelBuilder.Entity("BirdWare.Domain.Entities.Art", b =>
@@ -381,6 +347,17 @@ namespace BirdWare.EF.Migrations
                     b.Navigation("Fugletur");
                 });
 
+            modelBuilder.Entity("BirdWare.Domain.Entities.PolygonKoordinat", b =>
+                {
+                    b.HasOne("BirdWare.Domain.Entities.Polygon", "Polygon")
+                        .WithMany("PolygonKoordinater")
+                        .HasForeignKey("PolygonId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Polygon");
+                });
+
             modelBuilder.Entity("BirdWare.Domain.Entities.Art", b =>
                 {
                     b.Navigation("Observationer");
@@ -404,6 +381,11 @@ namespace BirdWare.EF.Migrations
             modelBuilder.Entity("BirdWare.Domain.Entities.Lokalitet", b =>
                 {
                     b.Navigation("Fugleture");
+                });
+
+            modelBuilder.Entity("BirdWare.Domain.Entities.Polygon", b =>
+                {
+                    b.Navigation("PolygonKoordinater");
                 });
 
             modelBuilder.Entity("BirdWare.Domain.Entities.Region", b =>

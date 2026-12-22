@@ -1,4 +1,5 @@
-﻿using NetTopologySuite.Geometries;
+﻿using BirdWare.Domain.Utilities;
+using NetTopologySuite.Geometries;
 
 namespace BirdWare.EF.Geography
 {
@@ -12,22 +13,13 @@ namespace BirdWare.EF.Geography
 
         public static Point GetPointFromLatLong(double latitude, double longitude)
         {
-            return GetGeometryFactory().CreatePoint(CoordinateFactory(latitude, longitude));
+            return GetGeometryFactory().CreatePoint(CoordinateFacade.CoordinateFactory(latitude, longitude));
         }
 
         public static Polygon GetPolygonFromCoordinates(Coordinate[] coordinates)
         {
             return GetGeometryFactory().CreatePolygon(coordinates);
-        }
-
-        public static Coordinate CoordinateFactory(double latitude, double longitude)
-        {
-            //Coordinates in NTS are in terms of X and Y values.
-            //To represent longitude and latitude, use X for longitude and Y for latitude.
-            //Note that this is backwards from the latitude, longitude format in which you typically see these values.
-            //https://learn.microsoft.com/en-us/ef/core/modeling/spatial
-            return new Coordinate(longitude, latitude);
-        }
+        }       
 
         public static Coordinate Move(Coordinate origin, double bearingDegrees, double distanceKm)
         {

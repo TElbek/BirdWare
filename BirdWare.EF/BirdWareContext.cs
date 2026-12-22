@@ -1,5 +1,4 @@
 ﻿using BirdWare.Domain.Entities;
-using BirdWare.Domain.Models;
 using Microsoft.EntityFrameworkCore;
 using System.Diagnostics.CodeAnalysis;
 
@@ -55,6 +54,11 @@ namespace BirdWare.EF
                 entity.HasOne(r => r.Region)
                 .WithMany(t => t.Lokaliteter)
                 .HasForeignKey(r => r.RegionId));
+
+            modelBuilder.Entity<PolygonKoordinat>(entity =>
+                entity.HasOne(r => r.Polygon)
+                .WithMany(t => t.PolygonKoordinater)
+                .HasForeignKey(r => r.PolygonId));
         }
 
         public virtual DbSet<Familie> Familie { get; set; }
@@ -66,5 +70,7 @@ namespace BirdWare.EF
         public virtual DbSet<Kommune> Kommune {get; set;}
         public virtual DbSet<Region> Region {get; set;}
         public virtual DbSet<Bruger> Bruger { get; set; }
+        public virtual DbSet<Polygon> Polygon { get; set; }
+        public virtual DbSet<PolygonKoordinat> PolygonKoordinat { get; set; }
     }
 }
