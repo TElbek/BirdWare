@@ -83,6 +83,7 @@ namespace BirdWare.EF
             services.AddKeyedTransient<IFugleturTagFilter, FugleturSenesteAarFilter>(TagTypes.SenesteNÅr);
             services.AddKeyedTransient<IFugleturTagFilter, FugleturMaanedFilter>(TagTypes.Maaned);
             services.AddKeyedTransient<IFugleturTagFilter, FugleturAarstalFilter>(TagTypes.Aarstal);
+            services.AddKeyedTransient<IFugleturTagFilter, FugleturPolygonFilter>(TagTypes.Polygon);
         }
 
         private static void RegisterObservationTagFilters(IServiceCollection services)
