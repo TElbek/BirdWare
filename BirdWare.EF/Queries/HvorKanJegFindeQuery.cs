@@ -32,7 +32,7 @@ namespace BirdWare.EF.Queries
                      FamilieNavn = o.Art.Gruppe.Familie.Navn ?? string.Empty,
                      LokalitetId = l.Id,
                      LokalitetNavn = l.Navn ?? string.Empty,
-                     Distance = l.Point!.Distance(GetVSOPPOI()) / GeographyPoint.metersPerKilometer
+                     Distance = l.Point!.Distance(GetVSOPPOI()) / GeographyFacade.metersPerKilometer
                  }).ToListAsync();
         }
 
@@ -52,9 +52,9 @@ namespace BirdWare.EF.Queries
 
         private static NetTopologySuite.Geometries.Point GetVSOPPOI()
         {
-            return GeographyPoint.GetPointFromLatLong(
-                        GeographyPoint.VSOPLatitude,
-                        GeographyPoint.VSOPLongitude);
+            return GeographyFacade.GetPointFromLatLong(
+                        GeographyFacade.VSOPLatitude,
+                        GeographyFacade.VSOPLongitude);
         }
     }
 }

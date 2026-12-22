@@ -13,10 +13,10 @@ namespace BirdWare.EF.TagFilters
                                 .OrderBy(t => t.SomeValue)
                                 .FirstOrDefault() ?? new Tag { SomeValue = 0 };
 
-            var vsopPOI = GeographyPoint.GetPointFromLatLong(GeographyPoint.VSOPLatitude, GeographyPoint.VSOPLongitude);
+            var vsopPOI = GeographyFacade.GetPointFromLatLong(GeographyFacade.VSOPLatitude, GeographyFacade.VSOPLongitude);
 
             return queryable.Where(o => o.Fugletur.Lokalitet.Point != null && 
-                   o.Fugletur.Lokalitet.Point.Distance(vsopPOI) <= distanceTag.SomeValue * GeographyPoint.metersPerKilometer);
+                   o.Fugletur.Lokalitet.Point.Distance(vsopPOI) <= distanceTag.SomeValue * GeographyFacade.metersPerKilometer);
         }
     }
 }

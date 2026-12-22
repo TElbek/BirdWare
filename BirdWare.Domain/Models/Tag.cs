@@ -61,5 +61,7 @@ namespace BirdWare.Domain.Models
         TrækTidEfterår = 19,
         [Description("Træktid")]
         TrækTidUdenfor = 20,
+        [Description("Polygon")]
+        Polygon = 21
     }
 }

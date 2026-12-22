@@ -15,7 +15,7 @@ namespace BirdWare.EF.Commands
                 lokalitet.Id = GetNewId();
                 if (lokalitet.Latitude != null && lokalitet.Longitude != null)
                 {
-                    lokalitet.Point = GeographyPoint.GetPointFromLatLong(lokalitet.Latitude ?? 0, lokalitet.Longitude ?? 0);
+                    lokalitet.Point = GeographyFacade.GetPointFromLatLong(lokalitet.Latitude ?? 0, lokalitet.Longitude ?? 0);
                 }
 
                 birdWareContext.Lokalitet.Add(lokalitet);
