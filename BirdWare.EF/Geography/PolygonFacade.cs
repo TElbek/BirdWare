@@ -10,7 +10,7 @@ namespace BirdWare.EF.Geography
         {
             var coordinates = new List<Coordinate>();
 
-            var polygonKoordinater = birdWareContext.PolygonKoordinat.Where(q => q.PolygonId == polygonId);
+            var polygonKoordinater = birdWareContext.FigurKoordinat.Where(q => q.FigurId == polygonId);
             foreach (var koordinat in polygonKoordinater)
             {
                 coordinates.Add(CoordinateFacade.CoordinateFactory(koordinat.Latitude, koordinat.Longitude));

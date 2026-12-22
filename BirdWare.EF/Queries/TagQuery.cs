@@ -118,7 +118,7 @@ namespace BirdWare.EF.Queries
 
         private void PopulateAarstal(List<Tag> tagList) => GetAarstal().ForEach(t => tagList.Add(new Tag { TagType = TagTypes.Aarstal, Id = t, Name = t.ToString() }));
 
-        private void PopulatePolygon(List<Tag> tagList) => GetPolygoner().ForEach(t => tagList.Add(new Tag { TagType = TagTypes.Polygon, Id = t.Id, Name = t.Navn, SomeValue = 0 }));
+        private void PopulatePolygon(List<Tag> tagList) => GetPolygoner().ForEach(t => tagList.Add(new Tag { TagType = TagTypes.Figur, Id = t.Id, Name = t.Navn, SomeValue = 0 }));
 
         private List<int> GetAarstal() => [.. birdWareContext.Fugletur.AsNoTracking().Select(r => r.Dato.HasValue ? r.Dato.Value.Year : 0).Distinct()];
 
@@ -136,6 +136,6 @@ namespace BirdWare.EF.Queries
 
         private List<Art> GetArter() => [.. birdWareContext.Art.AsNoTracking()];
 
-        private List<Polygon> GetPolygoner() => [.. birdWareContext.Polygon.AsNoTracking()];
+        private List<Figur> GetPolygoner() => [.. birdWareContext.Figur.AsNoTracking()];
     }
 }

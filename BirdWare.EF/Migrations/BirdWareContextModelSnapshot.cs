@@ -86,6 +86,44 @@ namespace BirdWare.EF.Migrations
                     b.ToTable("Familie");
                 });
 
+            modelBuilder.Entity("BirdWare.Domain.Entities.Figur", b =>
+                {
+                    b.Property<long>("Id")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("Navn")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Figur");
+                });
+
+            modelBuilder.Entity("BirdWare.Domain.Entities.FigurKoordinat", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<long>("FigurId")
+                        .HasColumnType("bigint");
+
+                    b.Property<double>("Latitude")
+                        .HasColumnType("float");
+
+                    b.Property<double>("Longitude")
+                        .HasColumnType("float");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FigurId");
+
+                    b.ToTable("FigurKoordinat");
+                });
+
             modelBuilder.Entity("BirdWare.Domain.Entities.Fugletur", b =>
                 {
                     b.Property<long>("Id")
@@ -210,44 +248,6 @@ namespace BirdWare.EF.Migrations
                     b.ToTable("Observation");
                 });
 
-            modelBuilder.Entity("BirdWare.Domain.Entities.Polygon", b =>
-                {
-                    b.Property<long>("Id")
-                        .HasColumnType("bigint");
-
-                    b.Property<string>("Navn")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Polygon");
-                });
-
-            modelBuilder.Entity("BirdWare.Domain.Entities.PolygonKoordinat", b =>
-                {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
-
-                    b.Property<double>("Latitude")
-                        .HasColumnType("float");
-
-                    b.Property<double>("Longitude")
-                        .HasColumnType("float");
-
-                    b.Property<long>("PolygonId")
-                        .HasColumnType("bigint");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("PolygonId");
-
-                    b.ToTable("PolygonKoordinat");
-                });
-
             modelBuilder.Entity("BirdWare.Domain.Entities.Region", b =>
                 {
                     b.Property<long>("Id")
@@ -274,6 +274,17 @@ namespace BirdWare.EF.Migrations
                         .IsRequired();
 
                     b.Navigation("Gruppe");
+                });
+
+            modelBuilder.Entity("BirdWare.Domain.Entities.FigurKoordinat", b =>
+                {
+                    b.HasOne("BirdWare.Domain.Entities.Figur", "Polygon")
+                        .WithMany("PolygonKoordinater")
+                        .HasForeignKey("FigurId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Polygon");
                 });
 
             modelBuilder.Entity("BirdWare.Domain.Entities.Fugletur", b =>
@@ -347,17 +358,6 @@ namespace BirdWare.EF.Migrations
                     b.Navigation("Fugletur");
                 });
 
-            modelBuilder.Entity("BirdWare.Domain.Entities.PolygonKoordinat", b =>
-                {
-                    b.HasOne("BirdWare.Domain.Entities.Polygon", "Polygon")
-                        .WithMany("PolygonKoordinater")
-                        .HasForeignKey("PolygonId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Polygon");
-                });
-
             modelBuilder.Entity("BirdWare.Domain.Entities.Art", b =>
                 {
                     b.Navigation("Observationer");
@@ -366,6 +366,11 @@ namespace BirdWare.EF.Migrations
             modelBuilder.Entity("BirdWare.Domain.Entities.Familie", b =>
                 {
                     b.Navigation("Grupper");
+                });
+
+            modelBuilder.Entity("BirdWare.Domain.Entities.Figur", b =>
+                {
+                    b.Navigation("PolygonKoordinater");
                 });
 
             modelBuilder.Entity("BirdWare.Domain.Entities.Fugletur", b =>
@@ -381,11 +386,6 @@ namespace BirdWare.EF.Migrations
             modelBuilder.Entity("BirdWare.Domain.Entities.Lokalitet", b =>
                 {
                     b.Navigation("Fugleture");
-                });
-
-            modelBuilder.Entity("BirdWare.Domain.Entities.Polygon", b =>
-                {
-                    b.Navigation("PolygonKoordinater");
                 });
 
             modelBuilder.Entity("BirdWare.Domain.Entities.Region", b =>

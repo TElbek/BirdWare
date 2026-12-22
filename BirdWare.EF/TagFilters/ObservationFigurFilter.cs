@@ -4,7 +4,7 @@ using BirdWare.EF.Interfaces;
 
 namespace BirdWare.EF.TagFilters
 {
-    public class ObservationPolygonFilter(IPolygonFacade polygonFacade) : ObservationTagFilter
+    public class ObservationFigurFilter(IPolygonFacade polygonFacade) : ObservationTagFilter
     {
         public override IQueryable<Observation> Filter(List<Tag> tagList, IQueryable<Observation> queryable)
         {

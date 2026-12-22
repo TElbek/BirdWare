@@ -83,7 +83,7 @@ namespace BirdWare.EF
             services.AddKeyedTransient<IFugleturTagFilter, FugleturSenesteAarFilter>(TagTypes.SenesteNÅr);
             services.AddKeyedTransient<IFugleturTagFilter, FugleturMaanedFilter>(TagTypes.Maaned);
             services.AddKeyedTransient<IFugleturTagFilter, FugleturAarstalFilter>(TagTypes.Aarstal);
-            services.AddKeyedTransient<IFugleturTagFilter, FugleturPolygonFilter>(TagTypes.Polygon);
+            services.AddKeyedTransient<IFugleturTagFilter, FugleturFigurFilter>(TagTypes.Figur);
         }
 
         private static void RegisterObservationTagFilters(IServiceCollection services)
@@ -105,7 +105,7 @@ namespace BirdWare.EF
             services.AddKeyedTransient<IObservationTagFilter, ObservationAarstalFilter>(TagTypes.Aarstal);
             services.AddKeyedTransient<IObservationTagFilter, ObservationSenesteAarFilter>(TagTypes.SenesteNÅr);
             services.AddKeyedTransient<IObservationTagFilter, ObservationDistanceFilter>(TagTypes.Distance);
-            services.AddKeyedTransient<IObservationTagFilter, ObservationPolygonFilter>(TagTypes.Polygon);
+            services.AddKeyedTransient<IObservationTagFilter, ObservationFigurFilter>(TagTypes.Figur);
         }
     }
 }

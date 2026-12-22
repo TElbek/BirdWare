@@ -55,10 +55,10 @@ namespace BirdWare.EF
                 .WithMany(t => t.Lokaliteter)
                 .HasForeignKey(r => r.RegionId));
 
-            modelBuilder.Entity<PolygonKoordinat>(entity =>
+            modelBuilder.Entity<FigurKoordinat>(entity =>
                 entity.HasOne(r => r.Polygon)
                 .WithMany(t => t.PolygonKoordinater)
-                .HasForeignKey(r => r.PolygonId));
+                .HasForeignKey(r => r.FigurId));
         }
 
         public virtual DbSet<Familie> Familie { get; set; }
@@ -70,7 +70,7 @@ namespace BirdWare.EF
         public virtual DbSet<Kommune> Kommune {get; set;}
         public virtual DbSet<Region> Region {get; set;}
         public virtual DbSet<Bruger> Bruger { get; set; }
-        public virtual DbSet<Polygon> Polygon { get; set; }
-        public virtual DbSet<PolygonKoordinat> PolygonKoordinat { get; set; }
+        public virtual DbSet<Figur> Figur { get; set; }
+        public virtual DbSet<FigurKoordinat> FigurKoordinat { get; set; }
     }
 }

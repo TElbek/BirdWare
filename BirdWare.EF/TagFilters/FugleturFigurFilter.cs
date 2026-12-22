@@ -4,7 +4,7 @@ using BirdWare.EF.Interfaces;
 
 namespace BirdWare.EF.TagFilters
 {
-    public class FugleturPolygonFilter(IPolygonFacade polygonFacade) : FugleturTagFilter
+    public class FugleturFigurFilter(IPolygonFacade polygonFacade) : FugleturTagFilter
     {
         public override IQueryable<Fugletur> Filter(List<Tag> tagList, IQueryable<Fugletur> queryable)
         {
