@@ -21,13 +21,26 @@ const fugleturStore = useFugleturStore();
 const router = useRouter();
 
 onMounted(() => {
-    fugleturStore.hasId ?
-        navigateFugleturObservationer() :
+    if(!fugleturStore.hasId || fugleturStore.chosenViewMode == 2) {
         navigateFugleturOversigt();
+    }
+    else {
+        if(fugleturStore.chosenViewMode == 0) {
+            navigateFugleturObs();
+        }
+        else if(fugleturStore.chosenViewMode == 1) {
+            navigateFugleturAnalyse();
+        }
+
+    }
 });
 
-function navigateFugleturObservationer(): void {
+function navigateFugleturObs(): void {
     router.replace({ name: 'fugletur-obs' });
+}
+
+function navigateFugleturAnalyse(): void {
+    router.replace({ name: 'fugletur-analyse' });
 }
 
 function navigateFugleturOversigt(): void {

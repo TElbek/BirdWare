@@ -29,7 +29,7 @@ const router = createRouter({
       path: '/fugletur',
       name: 'fugletur',
       component: () => import('../components/fugletur/fugletur.vue'),
-      redirect: { name: 'fugletur-oversigt' },
+      // redirect: { name: 'fugletur-oversigt' },
       meta: {
         title: 'Fugletur',
         showInNavBar: true,

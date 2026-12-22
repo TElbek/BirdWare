@@ -23,12 +23,15 @@
 import { reactive, onMounted, computed, watch } from 'vue';
 import fugleturSelection from '@/components/fugletur/fugletur-selection.vue';
 import { useFugleturSelectionStore } from '@/stores/fugletur-selection-store.ts';
+import { useFugleturStore } from '@/stores/fugletur-store';
 
 import api from '@/api';
 import { storeToRefs } from 'pinia'
 import { type fugleturType } from '@/types/fugleturType.ts';
 
 const fugleturSelectionStore = useFugleturSelectionStore();
+const fugleturStore = useFugleturStore();
+
 const { selectedTags } = storeToRefs(fugleturSelectionStore);
 const queryString = computed(() => { return JSON.stringify(fugleturSelectionStore.selectedTags) });
 
@@ -49,6 +52,7 @@ onMounted(() => {
     else {
         getFugleture();
     }
+    fugleturStore.setChosenViewMode(2);
 });
 
 watch(() => selectedTags.value, () => {

@@ -36,6 +36,7 @@ onMounted(() => {
     getAnalyseTyper();
     getFugletur();
     getAnalyse();
+    fugleturStore.setChosenViewMode(1);
 });
 
 const groupedAnalyse = computed(() => {

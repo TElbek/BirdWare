@@ -3,6 +3,7 @@ import { defineStore } from 'pinia'
 
 export const useFugleturStore = defineStore('fugletur', () => {
     const chosenFugleturId = ref(0);
+    const chosenViewMode = ref(0);
 
     const hasId = computed(() => chosenFugleturId.value != 0);
 
@@ -10,9 +11,15 @@ export const useFugleturStore = defineStore('fugletur', () => {
         chosenFugleturId.value = value;
     }
 
+    function setChosenViewMode(value: number) : void {
+        chosenViewMode.value = value;
+    }
+
     return {
         chosenFugleturId,
+        chosenViewMode,
         hasId,
+        setChosenViewMode,
         setFugleturId
     }
 }, {
