@@ -7,11 +7,14 @@ import 'leaflet.markercluster/dist/MarkerCluster.Default.css';
 import "leaflet.markercluster";
 
 import type { observationType } from '@/types/observationType';
+import { Polygon } from 'leaflet';
 
 const initialMap = shallowRef();
 const layerControl = shallowRef<L.Control.Layers>(L.control.layers());
 const markersOtherPlaces = shallowRef<L.MarkerClusterGroup>(L.markerClusterGroup());
 const markersBestPlaces = shallowRef<L.MarkerClusterGroup>(L.markerClusterGroup());
+
+import { type figurKoordinatType } from '@/types/figurKoordinatType';
 
 export function useObservationMapLogicCluster(emitTagCallback: any) {
 
@@ -25,6 +28,14 @@ export function useObservationMapLogicCluster(emitTagCallback: any) {
         initialMap.value = L.map('map').addLayer(osm);
     }
 
+    function drawPolygon(koordinater: figurKoordinatType[] ) {        
+        const coords = koordinater.map(({ latitude, longitude }) =>
+            L.latLng(latitude, longitude)
+        );
+        const polygon = new Polygon(coords);
+        layerControl.value.addOverlay(polygon,'Mit Område');
+    }
+
     function addMarkers(observationList: observationType[]) {
         cleanUpMarkersAndClusters();
         let averageCount = calculateAverageCount(observationList);
@@ -35,10 +46,10 @@ export function useObservationMapLogicCluster(emitTagCallback: any) {
                 const marker = L.circleMarker([firstObservation.latitude, firstObservation.longitude]);
                 marker.setStyle({ color: observationer.length > averageCount ? 'green' : 'blue' });
                 marker.on('click', function (ev) {
-                        whenFeatureClicked(ev, firstObservation.lokalitetNavn);
-                    });
+                    whenFeatureClicked(ev, firstObservation.lokalitetNavn);
+                });
                 marker.bindTooltip(`<b>${firstObservation.lokalitetNavn}</b><br>Observationer: ${observationer.length}</br>Seneste: ${formatDate(firstObservation.dato)} `);
-                if(observationer.length > averageCount) {
+                if (observationer.length > averageCount) {
                     markersBestPlaces.value.addLayer(marker);
                 }
                 else {
@@ -72,7 +83,7 @@ export function useObservationMapLogicCluster(emitTagCallback: any) {
             let layerList: L.Layer[] = [markersBestPlaces.value, markersOtherPlaces.value];
             let featureGroup = new L.FeatureGroup<L.Layer>(layerList);
             let bounds = featureGroup.getBounds();
-            if(bounds.isValid()) {
+            if (bounds.isValid()) {
                 initialMap.value.fitBounds(bounds, { padding: [100, 100] });
             }
         }
@@ -101,6 +112,7 @@ export function useObservationMapLogicCluster(emitTagCallback: any) {
 
     return {
         initializeLeaflet,
+        drawPolygon,
         addMarkers,
         fitBounds
     };
