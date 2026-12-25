@@ -1,4 +1,5 @@
 ﻿using BirdWare.Domain.Utilities;
+using NetTopologySuite.Algorithm;
 using NetTopologySuite.Geometries;
 
 namespace BirdWare.EF.Geography

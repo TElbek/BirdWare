@@ -59,6 +59,7 @@ namespace BirdWare.EF
 
         private static void RegisterCommands(IServiceCollection services)
         {
+            services.AddTransient<IOpdaterFigurKoordinatCommand, OpdaterFigurKoordinatCommand>();
             services.AddTransient<IOpdaterObsCommand, OpdaterObsCommand>();
             services.AddTransient<IOpretObsCommand, OpretObsCommand>();
             services.AddTransient<IOpretTurCommand, OpretTurCommand>();

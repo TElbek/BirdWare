@@ -1,6 +1,7 @@
 ﻿using BirdWare.Domain.Entities;
 using BirdWare.Domain.Models;
 using BirdWare.EF.Interfaces;
+using NetTopologySuite.Algorithm;
 
 namespace BirdWare.EF.TagFilters
 {
@@ -8,9 +9,24 @@ namespace BirdWare.EF.TagFilters
     {
         public override IQueryable<Observation> Filter(List<Tag> tagList, IQueryable<Observation> queryable)
         {
-            var polygon = polygonFacade.GetPolygon(tagList[0].Id).Result;
-            return queryable.Where(o => o.Fugletur.Lokalitet.Point != null && 
-                                          polygon.Contains(o.Fugletur.Lokalitet.Point));
+            var coordinates = polygonFacade.GetCoordinates(tagList[0].Id).Result;
+            if (Orientation.IsCCW([.. coordinates]))
+            {
+                try
+                {
+                    var polygon = polygonFacade.GetPolygon(coordinates).Result;
+
+                    queryable = queryable.Where(o => o.Fugletur.Lokalitet.Point != null &&
+                                polygon.Contains(o.Fugletur.Lokalitet.Point));
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine(ex.Message);
+                    return queryable;
+                }
+            }
+
+            return queryable;
         }
     }
 }

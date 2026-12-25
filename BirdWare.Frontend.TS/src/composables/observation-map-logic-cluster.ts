@@ -7,7 +7,6 @@ import 'leaflet.markercluster/dist/MarkerCluster.Default.css';
 import "leaflet.markercluster";
 
 import type { observationType } from '@/types/observationType';
-import { Polygon } from 'leaflet';
 
 const initialMap = shallowRef();
 const layerControl = shallowRef<L.Control.Layers>(L.control.layers());
@@ -26,14 +25,7 @@ export function useObservationMapLogicCluster(emitTagCallback: any) {
         });
 
         initialMap.value = L.map('map').addLayer(osm);
-    }
-
-    function drawPolygon(koordinater: figurKoordinatType[] ) {        
-        const coords = koordinater.map(({ latitude, longitude }) =>
-            L.latLng(latitude, longitude)
-        );
-        const polygon = new Polygon(coords);
-        layerControl.value.addOverlay(polygon,'Mit Område');
+        // initialMap.value.on('click', onMapClick);
     }
 
     function addMarkers(observationList: observationType[]) {
@@ -112,7 +104,6 @@ export function useObservationMapLogicCluster(emitTagCallback: any) {
 
     return {
         initializeLeaflet,
-        drawPolygon,
         addMarkers,
         fitBounds
     };

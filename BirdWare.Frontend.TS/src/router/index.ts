@@ -102,6 +102,17 @@ const router = createRouter({
       }
     },
     {
+      path: '/figureditor',
+      name: 'figureditor',
+      component: () => import('../views/FigurEditorView.vue'),
+      meta: {
+        title: 'Figur Editor',
+        showInNavBar: true,
+        requiresAuth: false,
+        requireSSL: false,
+      }
+    },
+    {
       path: '/forskel',
       name: 'forskel',
       component: () => import('../views/ForskelView.vue'),

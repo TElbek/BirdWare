@@ -6,7 +6,7 @@ namespace BirdWare.EF.Geography
 {
     public class PolygonFacade(IFigurQuery figurQuery) : IPolygonFacade
     {
-        public async Task<Polygon> GetPolygon(long figurId)
+        public async Task<IEnumerable<Coordinate>> GetCoordinates(long figurId)
         {
             var coordinates = new List<Coordinate>();
 
@@ -16,7 +16,10 @@ namespace BirdWare.EF.Geography
                 coordinates.Add(CoordinateFacade.CoordinateFactory(koordinat.Latitude, koordinat.Longitude));
             }
 
-            return GeographyFacade.GetPolygonFromCoordinates([.. coordinates]);
+            return coordinates;
         }
+
+        public async Task<Polygon> GetPolygon(IEnumerable<Coordinate> coordinates) => 
+            GeographyFacade.GetPolygonFromCoordinates([.. coordinates]);
     }
 }

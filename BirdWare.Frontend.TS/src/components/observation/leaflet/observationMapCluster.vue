@@ -6,6 +6,7 @@
 </template>
 
 <script setup lang="ts">
+import api from '@/api';
 import type { observationType } from '@/types/observationType';
 import { computed, onMounted, ref, useTemplateRef, watch } from 'vue';
 
@@ -16,7 +17,7 @@ import { useDebounce } from '@/composables/debounce';
 import { useObservationMapLogicCluster } from '@/composables/observation-map-logic-cluster';
 import { useObsSelectionStore } from '@/stores/obs-selection-store';
 
-const { initializeLeaflet, addMarkers, fitBounds } = useObservationMapLogicCluster(emitAddTag);
+const { initializeLeaflet, addMarkers, fitBounds, drawPolygon } = useObservationMapLogicCluster(emitAddTag);
 const { windowHeight, windowWidth, isMobile } = useWindowSize();
 const mapRef = useTemplateRef('map-wrapper-ref');
 const mapYPos = ref(70);

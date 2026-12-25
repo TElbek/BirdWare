@@ -8,9 +8,14 @@ namespace BirdWare.EF.Queries
     {
         public async Task<IEnumerable<FigurKoordinat>> GetFigurKoordinater(long figurId)
         {
-            return await birdWareContext.FigurKoordinat
+            var koordinater = await birdWareContext.FigurKoordinat
                         .Where(q => q.FigurId == figurId)
                         .ToListAsync();
+
+            double centerX = koordinater.Average(p => p.Longitude);
+            double centerY = koordinater.Average(p => p.Latitude);
+
+            return [.. koordinater];
         }
     }
 }
