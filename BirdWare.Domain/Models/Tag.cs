@@ -62,6 +62,8 @@ namespace BirdWare.Domain.Models
         [Description("Træktid")]
         TrækTidUdenfor = 20,
         [Description("Figur")]
-        Figur = 21
+        Figur = 21,
+        [Description("Udenfor Figur")]
+        UdenforFigur = 22
     }
 }

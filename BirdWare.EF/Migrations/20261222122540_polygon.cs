@@ -5,7 +5,7 @@
 namespace BirdWare.EF.Migrations
 {
     /// <inheritdoc />
-    public partial class polygon : Migration
+    public partial class PolygonMigration : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)

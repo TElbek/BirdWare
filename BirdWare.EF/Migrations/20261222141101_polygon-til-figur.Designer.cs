@@ -14,7 +14,7 @@ namespace BirdWare.EF.Migrations
 {
     [DbContext(typeof(BirdWareContext))]
     [Migration("20261222141101_polygon-til-figur")]
-    partial class polygontilfigur
+    partial class PolygontilfigurMigration
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

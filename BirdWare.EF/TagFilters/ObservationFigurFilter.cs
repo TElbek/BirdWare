@@ -17,7 +17,8 @@ namespace BirdWare.EF.TagFilters
                     var polygon = polygonFacade.GetPolygon(coordinates).Result;
 
                     queryable = queryable.Where(o => o.Fugletur.Lokalitet.Point != null &&
-                                polygon.Contains(o.Fugletur.Lokalitet.Point));
+                               (tagList[0].TagType == TagTypes.Figur &&  polygon.Contains(o.Fugletur.Lokalitet.Point) || 
+                                tagList[0].TagType == TagTypes.UdenforFigur && !polygon.Contains(o.Fugletur.Lokalitet.Point)));
                 }
                 catch (Exception ex)
                 {

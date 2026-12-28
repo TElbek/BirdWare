@@ -13,7 +13,9 @@ namespace BirdWare.EF.TagFilters
             if (Orientation.IsCCWArea([.. coordinates]))
             {
                 var polygon = polygonFacade.GetPolygon(coordinates).Result;
-                queryable = queryable.Where(f => f.Lokalitet.Point != null && polygon.Contains(f.Lokalitet.Point));
+                queryable = queryable.Where(f => f.Lokalitet.Point != null && 
+                    (tagList[0].TagType == TagTypes.Figur &&  polygon.Contains(f.Lokalitet.Point) ||
+                     tagList[0].TagType == TagTypes.UdenforFigur && !polygon.Contains(f.Lokalitet.Point)));
             }
 
             return queryable;

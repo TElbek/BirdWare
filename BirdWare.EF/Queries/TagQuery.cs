@@ -22,7 +22,7 @@ namespace BirdWare.EF.Queries
             PopulateSaeson(tagList);
             PopulateSenesteNAar(tagList);
             PopulateLand(tagList);
-            PopulatePolygon(tagList);
+            PopulateFigur(tagList);
 
             return SortByName(tagList);
         }
@@ -38,7 +38,7 @@ namespace BirdWare.EF.Queries
             PopulateSaeson(tagList);
             PopulateSenesteNAar(tagList);
             PopulateLand(tagList);
-            PopulatePolygon(tagList);
+            PopulateFigur(tagList);
 
             return SortByName(tagList);
         }
@@ -55,7 +55,7 @@ namespace BirdWare.EF.Queries
             PopulateDistance(tagList);
             PopulateSaeson(tagList);
             PopulateSenesteNAar(tagList);
-            PopulatePolygon(tagList);
+            PopulateFigur(tagList);
             return SortByName(tagList);
         }
 
@@ -118,7 +118,11 @@ namespace BirdWare.EF.Queries
 
         private void PopulateAarstal(List<Tag> tagList) => GetAarstal().ForEach(t => tagList.Add(new Tag { TagType = TagTypes.Aarstal, Id = t, Name = t.ToString() }));
 
-        private void PopulatePolygon(List<Tag> tagList) => GetPolygoner().ForEach(t => tagList.Add(new Tag { TagType = TagTypes.Figur, Id = t.Id, Name = t.Navn, SomeValue = 0 }));
+        private void PopulateFigur(List<Tag> tagList)
+        {
+            GetPolygoner().ForEach(t => tagList.Add(new Tag { TagType = TagTypes.Figur, Id = t.Id, Name = t.Navn, SomeValue = 0 }));
+            GetPolygoner().ForEach(t => tagList.Add(new Tag { TagType = TagTypes.UdenforFigur, Id = t.Id, Name = "Udenfor " + t.Navn, SomeValue = 0 }));
+        }
 
         private List<int> GetAarstal() => [.. birdWareContext.Fugletur.AsNoTracking().Select(r => r.Dato.HasValue ? r.Dato.Value.Year : 0).Distinct()];
 

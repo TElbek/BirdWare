@@ -14,7 +14,7 @@ namespace BirdWare.EF.Migrations
 {
     [DbContext(typeof(BirdWareContext))]
     [Migration("20261222122540_polygon")]
-    partial class polygon
+    partial class PolygonMigration
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
