@@ -19,20 +19,21 @@ import { type figurKoordinatType } from '@/types/figurKoordinatType';
 import FigurSelection from './figur-selection.vue';
 import { storeToRefs } from 'pinia';
 import { useFigurSelectionStore } from '@/stores/figur-selection-store';
+import { UseViteMode } from '@/composables/vitemode';
 
 const figurSelectionStore = useFigurSelectionStore();
 const { selectedTag } = storeToRefs(figurSelectionStore)
+const { isProduction } = UseViteMode();
 
-//import { UseViteMode } from '@/composables/vitemode';
-//const { isProduction, mode } = UseViteMode();
-// if (isProduction) {
-// }
+const polygonFeatureGroup = new L.FeatureGroup();
 
-// L.Icon.Default.mergeOptions({
-//     iconRetinaUrl: markerIcon,
-//     iconUrl: markerIcon,
-//     shadowUrl: markerShadow
-// });
+if (isProduction.value) {
+    L.Icon.Default.mergeOptions({
+        iconRetinaUrl: markerIcon,
+        iconUrl: markerIcon,
+        shadowUrl: markerShadow
+    });
+}
 
 declare module 'leaflet' {
     interface Marker {
@@ -71,21 +72,32 @@ function getFigur() {
 }
 
 function tegnFigur() {
+
+    polygonFeatureGroup.clearLayers();
+
     const coords = koordinater.value.map(({ latitude, longitude }) =>
         L.latLng(latitude, longitude)
     );
 
-    polygon.value = new Polygon(coords).addTo(initialMap.value);
+    polygon.value = new Polygon(coords).addTo(polygonFeatureGroup);
 
     koordinater.value.forEach((koord: figurKoordinatType) => {
         const marker = L.marker([koord.latitude, koord.longitude], { draggable: true });
         marker.bindTooltip(koord.id.toString())
         marker.on('moveend', markerOnMoveEnd);
         marker.KoordinatId = koord.id;
-        marker.addTo(initialMap.value)
+        marker.addTo(polygonFeatureGroup);
     })
 
-    initialMap.value?.setView(coords[0], 9);
+    polygonFeatureGroup.addTo(initialMap.value);
+    fitBounds();
+}
+
+function fitBounds() {
+    let bounds = polygonFeatureGroup.getBounds();
+    if (bounds.isValid()) {
+        initialMap.value.fitBounds(bounds, { padding: [100, 100] });
+    }
 }
 
 function markerOnMoveEnd(e: L.LeafletEvent) {
