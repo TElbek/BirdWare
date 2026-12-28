@@ -23,6 +23,7 @@
 <script setup lang="ts">
 import api from '@/api';
 import { useAuthenticateStore } from '@/stores/authenticate.ts';
+import { HttpStatusCode } from 'axios';
 import { reactive, computed } from 'vue';
 import { useRouter } from 'vue-router'
 import { useRoute } from 'vue-router'
@@ -44,7 +45,9 @@ function login() {
     const auth = { username: state.username, password: state.password };
     api.post('auth/login', auth)
         .then(function (response) {
-            authenticate.setIsLoggedIn();
+            if(response.status == HttpStatusCode.Ok) {
+                authenticate.setIsLoggedIn();
+            }
         })
         .finally(() => {
             router.replace({ path: (route.query.redirect as string) || 'home' });

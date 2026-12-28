@@ -8,7 +8,7 @@ namespace BirdWare.EF.Queries
 {
     public class TagQuery(BirdWareContext birdWareContext) : ITagQuery
     {
-        public IEnumerable<Tag> GetTagList()
+        public IEnumerable<Tag> GetTagListObservation()
         {
             var tagList = TagListFactory();
             PopulateAarstal(tagList);

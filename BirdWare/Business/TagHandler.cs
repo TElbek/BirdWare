@@ -11,7 +11,7 @@ namespace BirdWare.Business
     {
         public IEnumerable<TagGroup> GetTagList(string query)
         {
-            var cacheEntry = tagMemoryCache.GetOrCreate(tagQuery.GetTagList, "TagList");
+            var cacheEntry = tagMemoryCache.GetOrCreate(tagQuery.GetTagListObservation, "TagList");
             var result = cacheEntry.Where(q => q.Name.IndexOf(query, StringComparison.CurrentCultureIgnoreCase) > -1);
             return GroupTagsByTypeName(result);
         }
@@ -32,7 +32,7 @@ namespace BirdWare.Business
 
         public IEnumerable<Tag> GetTagListArt(string query)
         {
-            var cacheEntry = tagMemoryCache.GetOrCreate(tagQuery.GetTagList, "TagList");
+            var cacheEntry = tagMemoryCache.GetOrCreate(tagQuery.GetTagListObservation, "TagList");
             return cacheEntry
                 .Where(t => t.TagType == TagTypes.Art &&
                        t.Name.IndexOf(query, StringComparison.CurrentCultureIgnoreCase) > -1)
@@ -41,7 +41,7 @@ namespace BirdWare.Business
 
         public Tag GetTag(string query)
         {
-            var cacheEntry = tagMemoryCache.GetOrCreate(tagQuery.GetTagList, "TagList");
+            var cacheEntry = tagMemoryCache.GetOrCreate(tagQuery.GetTagListObservation, "TagList");
 
             return cacheEntry
                 .Where(t => t.Name.ToLower().Equals(query, StringComparison.CurrentCultureIgnoreCase))
@@ -50,8 +50,15 @@ namespace BirdWare.Business
 
         public IEnumerable<Tag> GetFamilieTagsBySearchValue([FromQuery] string query)
         {
-            var cacheEntry = tagMemoryCache.GetOrCreate(tagQuery.GetTagList, "TagList");
+            var cacheEntry = tagMemoryCache.GetOrCreate(tagQuery.GetTagListObservation, "TagList");
             return cacheEntry.Where(q => q.TagType == TagTypes.Familie &&
+                                             q.Name.IndexOf(query, StringComparison.CurrentCultureIgnoreCase) > -1);
+        }
+
+        public IEnumerable<Tag> GetFigurTagsBySearchValue([FromQuery] string query)
+        {
+            var cacheEntry = tagMemoryCache.GetOrCreate(tagQuery.GetTagListObservation, "TagList");
+            return cacheEntry.Where(q => q.TagType == TagTypes.Figur &&
                                              q.Name.IndexOf(query, StringComparison.CurrentCultureIgnoreCase) > -1);
         }
 
@@ -59,7 +66,7 @@ namespace BirdWare.Business
         {
             var tagNames = JsonSerializer.Deserialize<string[]>(tagNamesAsJson);
 
-            var cacheEntry = tagMemoryCache.GetOrCreate(tagQuery.GetTagList, "TagList");
+            var cacheEntry = tagMemoryCache.GetOrCreate(tagQuery.GetTagListObservation, "TagList");
             var tagList = cacheEntry.Where(q => tagNames.Contains(q.Name)).ToList();
             return JsonSerializer.Serialize(tagList);
         }

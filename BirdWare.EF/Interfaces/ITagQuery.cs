@@ -4,7 +4,7 @@ namespace BirdWare.EF.Interfaces
 {
     public interface ITagQuery
     {
-        IEnumerable<Tag> GetTagList();
+        IEnumerable<Tag> GetTagListObservation();
         IEnumerable<Tag> GetTagListFugletur();
         IEnumerable<Tag> GetTagListSpecies();
     }

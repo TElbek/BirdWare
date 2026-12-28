@@ -1,12 +1,14 @@
-import { computed } from 'vue';
+import { computed, reactive, ref, watch } from 'vue';
 import { useRouter, useRoute, type RouteRecordRaw } from 'vue-router';
+import { useAuthenticateStore } from '@/stores/authenticate';
 
 export function useRouteLogic() {
     const router = useRouter();
     const route = useRoute();
+    const authenticate = useAuthenticateStore();
 
     const homeRoute = router.options.routes.find(route => route.path === '/');
-    const obsRoute =  router.options.routes.find(route => route.name === 'observation');
+    const obsRoute = router.options.routes.find(route => route.name === 'observation');
     const turRoute = findFugleturObsRoute();
 
     function findFugleturObsRoute(): RouteRecordRaw | undefined {
@@ -14,7 +16,7 @@ export function useRouteLogic() {
         if (!fugleturRoute || !fugleturRoute.children) {
             return undefined;
         }
-        return fugleturRoute.children.find(child => child.name === 'fugletur-obs');        
+        return fugleturRoute.children.find(child => child.name === 'fugletur-obs');
     }
 
     const isAtHomeRoute = computed(() => {
@@ -24,6 +26,7 @@ export function useRouteLogic() {
     const visibleRoutes = computed(() => {
         return router.options.routes.filter((route) =>
             route.meta?.showInNavBar == true &&
+            (route.meta?.requiresAuth == authenticate.isLoggedIn || !route.meta?.requiresAuth) &&
             (route.meta?.requireSSL == true &&
                 location.protocol == 'https:' ||
                 location.hostname == 'localhost' ||

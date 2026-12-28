@@ -3,5 +3,5 @@
 </template>
 
 <script setup lang="ts">
-import figurEditor from '@/components/figureditor/figureditor.vue';
+import figurEditor from '@/components/figur/figureditor.vue';
 </script>

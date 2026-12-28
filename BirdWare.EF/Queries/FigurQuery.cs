@@ -12,9 +12,6 @@ namespace BirdWare.EF.Queries
                         .Where(q => q.FigurId == figurId)
                         .ToListAsync();
 
-            double centerX = koordinater.Average(p => p.Longitude);
-            double centerY = koordinater.Average(p => p.Latitude);
-
             return [.. koordinater];
         }
     }

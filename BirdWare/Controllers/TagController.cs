@@ -56,6 +56,12 @@ namespace BirdWare.Controllers
             return tagHandler.GetFamilieTagsBySearchValue(query);
         }
 
+        [Route("api/tags/figur")]
+        public IEnumerable<Tag> GetFigurTagsBySearchValue([FromQuery] string query)
+        {
+            return tagHandler.GetFigurTagsBySearchValue(query);
+        }
+
         [Route("api/tags/tagsFromNames")]
         public string GetTagsFromNamesAsJSON([FromQuery] string tagNamesAsJson)
         {

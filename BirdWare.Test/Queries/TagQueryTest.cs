@@ -19,7 +19,7 @@ namespace BirdWare.Test.Queries
         public void GetTagListTest()
         {
             var tagQuery = GetTagQueries();
-            var tagList = tagQuery.GetTagList();
+            var tagList = tagQuery.GetTagListObservation();
 
             Assert.Equal(45, tagList.Count());
             

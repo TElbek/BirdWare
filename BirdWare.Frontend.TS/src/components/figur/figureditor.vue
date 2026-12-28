@@ -1,5 +1,5 @@
 <template>
-    {{ mode }}
+    <figur-selection></figur-selection>
     <div ref="map-wrapper-ref" class="map-wrapper">
         <div class="rounded border border-gray-300 h-full" id="map">
         </div>
@@ -12,21 +12,27 @@ import * as L from 'leaflet';
 import { Polygon } from 'leaflet';
 import markerIcon from '@/assets/marker-icon.png';
 import markerShadow from '@/assets/marker-shadow.png';
-import { computed, onMounted, ref, shallowRef } from 'vue';
+import { computed, onMounted, ref, shallowRef, watch } from 'vue';
 import { useWindowSize } from '@/composables/windowSize';
 import "leaflet/dist/leaflet.css"
 import { type figurKoordinatType } from '@/types/figurKoordinatType';
-import { UseViteMode } from '@/composables/vitemode';
-const { isProduction, mode } = UseViteMode();
+import FigurSelection from './figur-selection.vue';
+import { storeToRefs } from 'pinia';
+import { useFigurSelectionStore } from '@/stores/figur-selection-store';
 
+const figurSelectionStore = useFigurSelectionStore();
+const { selectedTag } = storeToRefs(figurSelectionStore)
+
+//import { UseViteMode } from '@/composables/vitemode';
+//const { isProduction, mode } = UseViteMode();
 // if (isProduction) {
 // }
 
-L.Icon.Default.mergeOptions({
-    iconRetinaUrl: markerIcon,
-    iconUrl: markerIcon,
-    shadowUrl: markerShadow
-});
+// L.Icon.Default.mergeOptions({
+//     iconRetinaUrl: markerIcon,
+//     iconUrl: markerIcon,
+//     shadowUrl: markerShadow
+// });
 
 declare module 'leaflet' {
     interface Marker {
@@ -39,12 +45,12 @@ const polygon = shallowRef();
 
 const { isMobile } = useWindowSize();
 const mapYPos = ref(70);
-const heightExpr = computed(() => 'calc(100vh - ' + Math.round(mapYPos.value) + 'px  - ' + (isMobile.value == true ? '50px' : '20px') + ')');
+const heightExpr = computed(() => 'calc(100vh - ' + Math.round(mapYPos.value) + 'px  - ' + (isMobile.value == true ? '50px' : '50px') + ')');
 const koordinater = ref([] as figurKoordinatType[]);
 
 onMounted(() => {
     initializeLeaflet();
-    getPolygon();
+    getFigur();
 });
 
 function initializeLeaflet() {
@@ -57,14 +63,14 @@ function initializeLeaflet() {
     initialMap.value = L.map('map').addLayer(osm);
 }
 
-function getPolygon() {
-    api.get('figur/2').then(response => {
+function getFigur() {
+    api.get('figur/' + figurSelectionStore.selectedTag?.id).then(response => {
         koordinater.value = response.data;
-        drawPolygon();
+        tegnFigur();
     });
 }
 
-function drawPolygon() {
+function tegnFigur() {
     const coords = koordinater.value.map(({ latitude, longitude }) =>
         L.latLng(latitude, longitude)
     );
@@ -93,9 +99,15 @@ function markerOnMoveEnd(e: L.LeafletEvent) {
 function opdaterFigurKoordinat(koordinat: figurKoordinatType) {
     api.post('figurkoordinat/opdater', koordinat).then(() => {
         initialMap.value.removeLayer(polygon.value);
-        drawPolygon();
+        tegnFigur();
     });
 }
+
+watch(selectedTag, () => {
+    if (selectedTag.value) {
+        getFigur();
+    }
+});
 </script>
 
 <style scoped>

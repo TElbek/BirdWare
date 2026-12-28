@@ -10,6 +10,7 @@ namespace BirdWare.Interfaces
         IEnumerable<TagGroup> GetTagListArter(string query);
         IEnumerable<Tag> GetTagListArt(string query);
         IEnumerable<Tag> GetFamilieTagsBySearchValue([FromQuery] string query);
+        IEnumerable<Tag> GetFigurTagsBySearchValue([FromQuery] string query);
         string GetTagsFromNamesAsJSON([FromQuery] string tagNamesAsJson);
         Tag GetTag(string query);
     }

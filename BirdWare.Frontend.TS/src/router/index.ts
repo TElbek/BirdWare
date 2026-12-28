@@ -102,14 +102,14 @@ const router = createRouter({
       }
     },
     {
-      path: '/figureditor',
-      name: 'figureditor',
+      path: '/figur',
+      name: 'figur',
       component: () => import('../views/FigurEditorView.vue'),
       meta: {
-        title: 'Figur Editor',
+        title: 'Figur',
         showInNavBar: true,
-        requiresAuth: false,
-        requireSSL: false,
+        requiresAuth: true,
+        requireSSL: true,
       }
     },
     {
