@@ -1,9 +1,11 @@
 ﻿using BirdWare.Domain.Entities;
 using BirdWare.EF.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BirdWare.Controllers
 {
+    [Authorize]
     public class FigurController(IFigurQuery figurQuery) : ControllerBase
     {
         [HttpGet]

@@ -219,8 +219,7 @@ router.beforeEach((to, from, next) => {
   const authenticate = useAuthenticateStore();
 
   if (to.matched.some(record => record.meta.requiresAuth)) {
-    let authenticated = authenticate.isLoggedIn;
-    if (!authenticated) {
+    if (!authenticate.isAuthenticated) {
       next({
         path: '/login',
         query: { redirect: to.fullPath }

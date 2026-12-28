@@ -46,7 +46,7 @@ function login() {
     api.post('auth/login', auth)
         .then(function (response) {
             if(response.status == HttpStatusCode.Ok) {
-                authenticate.setIsLoggedIn();
+                authenticate.setAuthenticated();
             }
         })
         .finally(() => {

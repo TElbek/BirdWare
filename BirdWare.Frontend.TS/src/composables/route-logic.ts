@@ -26,7 +26,7 @@ export function useRouteLogic() {
     const visibleRoutes = computed(() => {
         return router.options.routes.filter((route) =>
             route.meta?.showInNavBar == true &&
-            (route.meta?.requiresAuth == authenticate.isLoggedIn || !route.meta?.requiresAuth) &&
+            (route.meta?.requiresAuth == authenticate.isAuthenticated || !route.meta?.requiresAuth) &&
             (route.meta?.requireSSL == true &&
                 location.protocol == 'https:' ||
                 location.hostname == 'localhost' ||

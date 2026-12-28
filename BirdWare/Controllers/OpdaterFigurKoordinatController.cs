@@ -1,11 +1,13 @@
 ﻿using BirdWare.Domain.Entities;
 using BirdWare.EF.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BirdWare.Controllers
 {
     public class OpdaterFigurKoordinatController(IOpdaterFigurKoordinatCommand opdaterFigurKoordinatCommand)
     {
+        [Authorize]
         [HttpPost]
         [Route("api/figurkoordinat/opdater")]
         public HttpResponseMessage OpdaterFigurKoordinat([FromBody] FigurKoordinat figurKoordinat)

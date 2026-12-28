@@ -9,6 +9,8 @@ import App from './App.vue'
 import router from './router'
 
 import piniaPluginPersistedState from "pinia-plugin-persistedstate"
+import { useAuthenticateStore } from './stores/authenticate';
+
 const pinia = createPinia();
 pinia.use(piniaPluginPersistedState);
 
@@ -18,6 +20,10 @@ registerComponents();
 registerTailWindComponents();
 
 app.use(pinia)
+
+const auth = useAuthenticateStore()
+await auth.checkAuth()
+
 app.use(router)
 
 app.directive('focus', {

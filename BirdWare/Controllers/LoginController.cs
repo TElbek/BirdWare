@@ -2,6 +2,7 @@
 using BirdWare.Domain.Models;
 using BirdWare.EF.Interfaces;
 using BirdWare.Validation;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BirdWare.Controllers
@@ -25,6 +26,14 @@ namespace BirdWare.Controllers
 
             AddHttpOnlyCookie(token);
 
+            return Ok();
+        }
+
+        [Authorize]
+        [HttpGet]
+        [Route("api/auth/me")]
+        public IActionResult Me()
+        {
             return Ok();
         }
 
