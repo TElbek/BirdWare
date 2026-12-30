@@ -14,5 +14,10 @@ namespace BirdWare.EF.Queries
 
             return [.. koordinater];
         }
+
+        public async Task<Figur?> GetFigur(long figurId)
+        {
+            return await birdWareContext.Figur.FirstOrDefaultAsync(q => q.Id == figurId);
+        }
     }
 }

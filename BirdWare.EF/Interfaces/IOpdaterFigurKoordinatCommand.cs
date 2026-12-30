@@ -4,6 +4,6 @@ namespace BirdWare.EF.Interfaces
 {
     public interface IOpdaterFigurKoordinatCommand
     {
-        public bool Opdater(FigurKoordinat figurKoordinat);
+        public Task<bool> Opdater(FigurKoordinat figurKoordinat);
     }
 }

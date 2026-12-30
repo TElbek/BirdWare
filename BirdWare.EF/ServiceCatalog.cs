@@ -65,6 +65,7 @@ namespace BirdWare.EF
             services.AddTransient<IOpretTurCommand, OpretTurCommand>();
             services.AddTransient<ISletObsCommand, SletObsCommand>();
             services.AddTransient<ISynchTripCommand, SynchTripCommand>();
+            services.AddTransient<IOpdaterFigurCommand, OpdaterFigurCommand>();
         }
 
         private static void RegisterLoginHelper(IServiceCollection services)

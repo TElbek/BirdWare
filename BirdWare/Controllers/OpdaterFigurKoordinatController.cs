@@ -10,9 +10,9 @@ namespace BirdWare.Controllers
         [Authorize]
         [HttpPost]
         [Route("api/figurkoordinat/opdater")]
-        public HttpResponseMessage OpdaterFigurKoordinat([FromBody] FigurKoordinat figurKoordinat)
+        public async Task<HttpResponseMessage> OpdaterFigurKoordinat([FromBody] FigurKoordinat figurKoordinat)
         {
-            return (figurKoordinat.Id > 0 && opdaterFigurKoordinatCommand.Opdater(figurKoordinat)) ?
+            return (figurKoordinat.Id > 0 && await opdaterFigurKoordinatCommand.Opdater(figurKoordinat)) ?
                     new HttpResponseMessage(System.Net.HttpStatusCode.OK) :
                     new HttpResponseMessage(System.Net.HttpStatusCode.BadRequest);
         }

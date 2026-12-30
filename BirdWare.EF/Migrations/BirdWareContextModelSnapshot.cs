@@ -95,6 +95,9 @@ namespace BirdWare.EF.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<Polygon>("Polygon")
+                        .HasColumnType("geography");
+
                     b.HasKey("Id");
 
                     b.ToTable("Figur");
@@ -278,13 +281,13 @@ namespace BirdWare.EF.Migrations
 
             modelBuilder.Entity("BirdWare.Domain.Entities.FigurKoordinat", b =>
                 {
-                    b.HasOne("BirdWare.Domain.Entities.Figur", "Polygon")
-                        .WithMany("PolygonKoordinater")
+                    b.HasOne("BirdWare.Domain.Entities.Figur", "Figur")
+                        .WithMany("FigurKoordinater")
                         .HasForeignKey("FigurId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Polygon");
+                    b.Navigation("Figur");
                 });
 
             modelBuilder.Entity("BirdWare.Domain.Entities.Fugletur", b =>
@@ -370,7 +373,7 @@ namespace BirdWare.EF.Migrations
 
             modelBuilder.Entity("BirdWare.Domain.Entities.Figur", b =>
                 {
-                    b.Navigation("PolygonKoordinater");
+                    b.Navigation("FigurKoordinater");
                 });
 
             modelBuilder.Entity("BirdWare.Domain.Entities.Fugletur", b =>
