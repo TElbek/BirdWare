@@ -1,4 +1,5 @@
 <template>
+    <tw-text-sizeable>{{ route.meta.title }}</tw-text-sizeable>
     <figur-selection></figur-selection>
     <div ref="map-wrapper-ref" class="map-wrapper">
         <div class="rounded border border-gray-300 h-full" id="map">
@@ -20,10 +21,16 @@ import FigurSelection from './figur-selection.vue';
 import { storeToRefs } from 'pinia';
 import { useFigurSelectionStore } from '@/stores/figur-selection-store';
 import { UseViteMode } from '@/composables/vitemode';
+import { useDebounce } from '@/composables/debounce';
+import { useRoute } from 'vue-router';
 
+const route = useRoute();
 const figurSelectionStore = useFigurSelectionStore();
 const { selectedTag } = storeToRefs(figurSelectionStore)
 const { isProduction } = UseViteMode();
+const { debounce } = useDebounce();
+const debounceWindowEventHandler = debounce(() => windowEventHandler(), 500);
+const { windowHeight, windowWidth, isMobile } = useWindowSize();
 
 const polygonFeatureGroup = new L.FeatureGroup();
 
@@ -44,9 +51,8 @@ declare module 'leaflet' {
 const initialMap = shallowRef();
 const polygon = shallowRef();
 
-const { isMobile } = useWindowSize();
 const mapYPos = ref(70);
-const heightExpr = computed(() => 'calc(100vh - ' + Math.round(mapYPos.value) + 'px  - ' + (isMobile.value == true ? '50px' : '50px') + ')');
+const heightExpr = computed(() => 'calc(100vh - ' + Math.round(mapYPos.value) + 'px  - ' + (isMobile.value == true ? '100px' : '100px') + ')');
 const koordinater = ref([] as figurKoordinatType[]);
 
 onMounted(() => {
@@ -96,7 +102,7 @@ function tegnFigur() {
 function fitBounds() {
     let bounds = polygonFeatureGroup.getBounds();
     if (bounds.isValid()) {
-        initialMap.value.fitBounds(bounds, { padding: [100, 100] });
+        initialMap.value.fitBounds(bounds, { padding: [40, 40] });
     }
 }
 
@@ -115,10 +121,18 @@ function opdaterFigurKoordinat(koordinat: figurKoordinatType) {
     });
 }
 
+function windowEventHandler() {
+    fitBounds();
+}
+
 watch(selectedTag, () => {
     if (selectedTag.value) {
         getFigur();
     }
+});
+
+watch([windowHeight, windowWidth, isMobile], () => {
+    debounceWindowEventHandler();
 });
 </script>
 
