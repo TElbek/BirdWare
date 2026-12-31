@@ -10,7 +10,7 @@
                         <div class="grid grid-cols-[max-content_1fr_max-content] gap-x-3">
                             <fugletur-dato :fugleturId="tur.id" :dato="tur.dato" :highlight="true" />
                             <span class="dark:text-white">{{ tur.lokalitetNavn }}</span>
-                            <span class="pe-1">{{ tur.antalArter }} {{ tur.antalArter === 1 ? 'art' : 'arter' }}</span>
+                            <span class="pe-1 dark:text-white">{{ tur.antalArter }} {{ tur.antalArter === 1 ? 'art' : 'arter' }}</span>
                         </div>
                     </div>
                 </tw-card>
